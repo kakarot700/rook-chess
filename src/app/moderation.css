@@ -1,0 +1,330 @@
+/* Moderation page, the appeal banner and the appeal dialog. */
+
+.moderation-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  margin: 0 30px 10px;
+  border: 1px solid #e0c48a;
+  border-radius: 10px;
+  background: #fdf3dc;
+  color: #6b4a12;
+  font-size: 13px;
+}
+.moderation-banner span {
+  flex: 1 1 320px;
+  line-height: 1.45;
+}
+.moderation-banner-button {
+  padding: 5px 12px;
+  border-radius: 8px;
+  border: 1px solid #b48a3b;
+  background: #fff8e6;
+  color: #6b4a12;
+  font-size: 12px;
+  font-weight: 600;
+}
+.moderation-banner-state {
+  flex: 0 0 auto;
+  font-size: 12px;
+  color: #6b4a12;
+}
+
+.moderation-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #1d211b66;
+  display: grid;
+  place-items: center;
+  z-index: 60;
+}
+.moderation-dialog {
+  width: min(440px, 92vw);
+  background: #fffdf6;
+  border-radius: 14px;
+  padding: 18px;
+  display: grid;
+  gap: 10px;
+}
+.moderation-dialog header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.moderation-dialog h2 {
+  font-size: 18px;
+}
+.moderation-dialog textarea,
+.moderation-detail textarea,
+.moderation-form input,
+.moderation-form select,
+.moderation-filters select {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line, #d7d7c9);
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+}
+.moderation-dialog textarea {
+  min-height: 90px;
+  resize: vertical;
+}
+
+.moderation-page {
+  padding: 8px 30px 60px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  max-width: 1000px;
+}
+.moderation-intro {
+  display: flex;
+  justify-content: space-between;
+  gap: 18px;
+  border-bottom: 1px solid var(--line, #d7d7c9);
+  padding-bottom: 12px;
+}
+.moderation-intro h2 {
+  font-size: 24px;
+  margin: 4px 0 6px;
+}
+.moderation-intro p {
+  max-width: 62ch;
+  color: #6c7263;
+  line-height: 1.5;
+}
+.moderation-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #6c7263;
+}
+.moderation-mark {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: #f6e0d6;
+  color: #8a3128;
+  flex-shrink: 0;
+}
+.moderation-error,
+.moderation-notice {
+  padding: 9px 12px;
+  border-radius: 9px;
+  font-size: 13px;
+}
+.moderation-error {
+  background: #f7e2df;
+  color: #8a3128;
+}
+.moderation-notice {
+  background: #e6efe0;
+  color: #35532d;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.moderation-empty {
+  color: #6c7263;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.moderation-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.moderation-tabs button {
+  padding: 7px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line, #d7d7c9);
+  background: #f6f6ee;
+  font-size: 13px;
+}
+.moderation-tabs button.selected {
+  background: #30382c;
+  border-color: #30382c;
+  color: #f7f5ea;
+}
+.moderation-card {
+  border: 1px solid var(--line, #d7d7c9);
+  border-radius: 12px;
+  background: #fbfbf3;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.moderation-filters {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.moderation-filters label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #6c7263;
+}
+.moderation-filters select {
+  width: auto;
+}
+.moderation-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.moderation-row {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  text-align: start;
+  padding: 9px 10px;
+  border-radius: 9px;
+  border: 1px solid var(--line, #d7d7c9);
+  background: #fffdf6;
+}
+.moderation-row-main {
+  display: grid;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+.moderation-row-main strong {
+  font-size: 13px;
+}
+.moderation-row-main small {
+  font-size: 12px;
+  color: #6c7263;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.moderation-row-side {
+  font-size: 11px;
+  color: #6c7263;
+  flex-shrink: 0;
+}
+.moderation-band {
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #ececdf;
+  color: #4b5046;
+  flex-shrink: 0;
+}
+.moderation-band.watch {
+  background: #f7ecc9;
+  color: #7a5a12;
+}
+.moderation-band.high {
+  background: #f6d9d2;
+  color: #8a3128;
+}
+.moderation-band.low {
+  background: #e4ecdc;
+  color: #3d5236;
+}
+.moderation-detail {
+  border-top: 1px dashed var(--line, #d7d7c9);
+  padding-top: 12px;
+  display: grid;
+  gap: 8px;
+}
+.moderation-detail header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+.moderation-detail h3 {
+  font-size: 16px;
+}
+.moderation-detail ul {
+  margin: 0;
+  padding-inline-start: 18px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+.moderation-hint,
+.moderation-game {
+  font-size: 12px;
+  color: #6c7263;
+}
+.moderation-form {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: flex-end;
+}
+.moderation-form label {
+  display: grid;
+  gap: 4px;
+  font-size: 12px;
+  color: #6c7263;
+  min-width: 140px;
+}
+.moderation-form .moderation-wide {
+  flex: 1 1 240px;
+}
+.moderation-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.moderation-appeal {
+  border: 1px solid var(--line, #d7d7c9);
+  border-radius: 10px;
+  padding: 10px 12px;
+  background: #fffdf6;
+  display: grid;
+  gap: 6px;
+  font-size: 13px;
+}
+.moderation-audit-row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  padding: 7px 9px;
+  border-bottom: 1px dashed var(--line, #d7d7c9);
+  font-size: 13px;
+}
+.moderation-audit-action {
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  background: #ececdf;
+  border-radius: 999px;
+  padding: 2px 7px;
+  flex-shrink: 0;
+}
+
+@media (max-width: 820px) {
+  .moderation-page {
+    padding: 6px 16px 48px;
+  }
+  .moderation-banner {
+    margin: 0 16px 10px;
+  }
+  .moderation-row {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .moderation-row-side {
+    margin-inline-start: auto;
+  }
+}

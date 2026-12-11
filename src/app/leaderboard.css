@@ -1,0 +1,92 @@
+.lb-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: min(430px, 80vw);
+}
+.lb-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+.lb-eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #8a8c7f;
+}
+.lb-heading h2 {
+  font-size: 27px;
+  margin-top: 3px;
+}
+.lb-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 3px;
+  border-radius: 8px;
+  background: #efefe6;
+}
+.lb-tabs button {
+  padding: 8px 6px;
+  border-radius: 6px;
+  font-size: 11px;
+  color: #7f8575;
+}
+.lb-tabs button.chosen {
+  background: #fffef8;
+  color: #354c30;
+  box-shadow: 0 1px 4px #3b432516;
+}
+.lb-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  max-height: 48vh;
+  overflow: auto;
+}
+.lb-list li {
+  display: grid;
+  grid-template-columns: 26px 1fr auto auto;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 2px;
+  border-bottom: 1px solid #e9e9df;
+  font-size: 12px;
+}
+.lb-list li:last-child {
+  border-bottom: 0;
+}
+.lb-rank {
+  color: #9b9e90;
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+}
+.lb-list strong {
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lb-games {
+  font-size: 10px;
+  color: #9b9e90;
+}
+.lb-rating {
+  font-weight: 600;
+  color: #4f6743;
+  font-variant-numeric: tabular-nums;
+}
+.lb-empty {
+  font-size: 12px;
+  line-height: 1.5;
+  color: #7f8575;
+  padding: 10px 0;
+}
+.lb-note {
+  font-size: 10px;
+  color: #9b9e90;
+}

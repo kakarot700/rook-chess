@@ -1,0 +1,21 @@
+.calibration-panel{display:grid;gap:14px;max-width:640px;margin:0 auto;padding:24px 18px 40px}
+.calibration-panel header{display:grid;gap:6px}
+.calibration-eyebrow{color:var(--accent,#7fb069);font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.calibration-panel h2{margin:0;font-size:30px}
+.calibration-panel p{margin:0;line-height:1.5}
+.calibration-pool{display:flex;gap:8px;flex-wrap:wrap}
+.calibration-pool button,.calibration-bands button,.calibration-control select{border:1px solid color-mix(in srgb,currentColor 25%,transparent);border-radius:999px;padding:8px 14px;background:transparent;color:inherit;font:inherit}
+.calibration-pool button.chosen{background:var(--accent,#7fb069);color:#10200f;border-color:transparent;font-weight:700}
+.calibration-control{display:flex;align-items:center;gap:10px;font-weight:600}
+.calibration-progress{font-weight:700;font-size:18px}
+.calibration-done,.calibration-now{font-weight:600}
+.calibration-note{opacity:.85}
+.calibration-error{color:#e5484d;font-weight:600}
+.calibration-skip,.calibration-lichess{display:grid;gap:8px;border-top:1px solid color-mix(in srgb,currentColor 15%,transparent);padding-top:14px}
+.calibration-skip h3,.calibration-lichess h3{margin:0}
+.calibration-bands{display:flex;gap:8px;flex-wrap:wrap}
+.calibration-panel .primary-button{display:inline-flex;align-items:center;gap:8px;justify-content:center}
+.calibration-panel button{display:inline-flex;align-items:center;gap:8px}
+.hidden-pools{display:none}
+.spin{animation:calibration-spin 1s linear infinite}
+@keyframes calibration-spin{to{transform:rotate(360deg)}}

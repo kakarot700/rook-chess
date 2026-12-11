@@ -1,0 +1,356 @@
+.bots-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 310px;
+  gap: 18px;
+  width: min(1020px, calc(100% - 40px));
+  margin: 0 auto 48px;
+  align-items: start;
+}
+.bots-main,
+.bots-setup {
+  border: 1px solid #dfe3d4;
+  border-radius: 9px;
+  background: #fffef9;
+}
+.bots-main {
+  padding: 22px 24px 26px;
+}
+.bots-setup {
+  padding: 20px 22px 22px;
+  position: sticky;
+  top: 18px;
+}
+.bots-lead {
+  max-width: 62ch;
+  margin: 4px 0 18px;
+  color: #77806b;
+  font-size: 11px;
+  line-height: 1.65;
+}
+.bots-error,
+.bots-loading {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 14px;
+  font-size: 11px;
+  color: #8a4b3a;
+}
+.bots-loading {
+  color: #77806b;
+}
+.bot-tier {
+  margin-top: 18px;
+  border-top: 1px solid #eef0e6;
+  padding-top: 14px;
+}
+.bot-tier:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+}
+.bot-tier-head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 9px;
+}
+.bot-tier-head small {
+  color: #949b88;
+  font-size: 10px;
+}
+.tier-pill {
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid #d5dcc6;
+  background: #f3f5ea;
+  color: #55654a;
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.tier-pill.master {
+  border-color: #cfd7bb;
+  background: #e9efdd;
+  color: #46583a;
+}
+.tier-pill.beginner {
+  border-color: #e6dcc9;
+  background: #f8f2e5;
+  color: #7d6a44;
+}
+.bot-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  border: 1px solid #e7e9dd;
+  border-radius: 8px;
+  background: #fbfbf4;
+  text-align: start;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background 0.15s ease;
+}
+.bot-row:hover {
+  border-color: #c9d2b7;
+  background: #f5f7ec;
+}
+.bot-row.chosen {
+  border-color: #7d8f6d;
+  background: #eef2e2;
+  box-shadow: inset 0 0 0 1px #7d8f6d;
+}
+.bot-avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  border: 1px solid #d5dcc6;
+  border-radius: 50%;
+  background: #fffef9;
+  color: #708467;
+}
+.bot-avatar-rose {
+  background: #f8e3e3;
+  border-color: #e4b6b6;
+  color: #a05252;
+}
+.bot-avatar-amber {
+  background: #f8efd9;
+  border-color: #e4d2a8;
+  color: #8a6d2f;
+}
+.bot-avatar-violet {
+  background: #efe6f6;
+  border-color: #d3bfe5;
+  color: #6d4f8a;
+}
+.bot-avatar-teal {
+  background: #dff1ef;
+  border-color: #aed6d1;
+  color: #2f6f68;
+}
+.bot-avatar-slate {
+  background: #e8ebef;
+  border-color: #c3cad3;
+  color: #4c5a6b;
+}
+.bot-avatar-orange {
+  background: #fbe9dc;
+  border-color: #e8c3a4;
+  color: #9a5a26;
+}
+.bot-avatar-blue {
+  background: #e2eaf7;
+  border-color: #b8c9e6;
+  color: #31588f;
+}
+.bot-avatar-green {
+  background: #e4efdc;
+  border-color: #bdd3aa;
+  color: #476b35;
+}
+.bot-avatar-red {
+  background: #f8e1da;
+  border-color: #e5b4a6;
+  color: #a1422c;
+}
+.bot-profile {
+  margin-bottom: 16px;
+}
+.bot-profile-blurb {
+  margin: 0 0 10px;
+  color: #77806b;
+  font-size: 10px;
+  line-height: 1.5;
+}
+.bot-stats {
+  display: grid;
+  gap: 6px;
+  margin: 0 0 10px;
+  padding: 10px 12px;
+  border: 1px solid #e7e9dd;
+  border-radius: 8px;
+  background: #fbfbf4;
+}
+.bot-stats > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+}
+.bot-stats dt {
+  color: #949b88;
+}
+.bot-stats dd {
+  margin: 0;
+  color: #3f4a37;
+  font-weight: 600;
+  text-align: end;
+}
+.bots-engine {
+  margin: 0;
+  color: #a3a897;
+  font-size: 9px;
+  line-height: 1.5;
+}
+.bot-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.bot-info strong {
+  color: #3f4a37;
+  font-size: 12px;
+  font-weight: 600;
+}
+.bot-info small {
+  color: #8b917e;
+  font-size: 10px;
+  line-height: 1.4;
+}
+.bot-rating {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  margin-inline-start: auto;
+  color: #4f6743;
+  font-size: 13px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.bot-rating small {
+  color: #a3a897;
+  font-size: 9px;
+  font-weight: 500;
+  max-width: 92px;
+  text-align: end;
+}
+.bots-setup h3 {
+  margin: 0 0 12px;
+  color: #3f4a37;
+  font-family: 'Lora Variable', serif;
+  font-size: 17px;
+  font-weight: 500;
+}
+.bot-choice {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  padding: 10px 12px;
+  margin-bottom: 16px;
+  border: 1px solid #d5dcc6;
+  border-radius: 8px;
+  background: #f3f5ea;
+}
+.bot-choice strong {
+  display: block;
+  color: #3f4a37;
+  font-size: 12px;
+}
+.bot-choice small {
+  color: #77806b;
+  font-size: 10px;
+}
+.bots-empty {
+  margin-bottom: 16px;
+  color: #949b88;
+  font-size: 11px;
+}
+.bots-colour {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  margin-bottom: 14px;
+}
+.bots-colour button,
+.bots-controls button {
+  padding: 8px 6px;
+  border: 1px solid #e2e5d6;
+  border-radius: 7px;
+  background: #fbfbf4;
+  color: #6c7462;
+  font-size: 10px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.bots-colour button.chosen,
+.bots-controls button.chosen {
+  border-color: #7d8f6d;
+  background: #eef2e2;
+  color: #3f4a37;
+}
+.bots-controls {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 6px;
+  margin-bottom: 16px;
+}
+.bots-controls button {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.bots-controls strong {
+  font-size: 11px;
+}
+.bots-controls small {
+  color: #949b88;
+  font-size: 9px;
+}
+.bots-start {
+  width: 100%;
+  justify-content: center;
+}
+.bots-note {
+  margin-top: 10px;
+  color: #949b88;
+  font-size: 10px;
+  line-height: 1.55;
+}
+.notice-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1020px, calc(100% - 40px));
+  margin: 0 auto 14px;
+  padding: 10px 14px;
+  border: 1px solid #d8e0c7;
+  border-radius: 7px;
+  background: #f3f7e6;
+  color: #4b5b3d;
+  font-size: 11px;
+}
+.watch-bot-tag {
+  padding: 1px 5px;
+  border: 1px solid #cfd7bb;
+  border-radius: 4px;
+  background: #eef2e2;
+  color: #55654a;
+  font-size: 8px;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  vertical-align: middle;
+}
+.bot-thinking {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #55654a;
+}
+@media (max-width: 900px) {
+  .bots-panel {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bots-setup {
+    position: static;
+  }
+}

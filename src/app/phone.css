@@ -1,0 +1,410 @@
+/* Phone layout: bottom tab bar, a board that fits the screen, a move sheet,
+   touch-sized targets, one column and no sideways scroll. The desktop rules in
+   styles.css stay in charge above 760px. */
+
+.phone-only {
+  display: none;
+}
+
+.tab-bar {
+  display: none;
+}
+
+/* ---------- phones ---------- */
+@media (max-width: 760px) {
+  :root {
+    --tab-bar: 58px;
+  }
+
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: hidden;
+    overscroll-behavior-x: none;
+  }
+
+  /* The icon strip is replaced by the bottom tab bar. */
+  .sidebar nav {
+    display: none !important;
+  }
+  .sidebar {
+    height: 58px;
+    padding: 0 16px;
+    padding-top: env(safe-area-inset-top);
+    position: sticky;
+    top: 0;
+    z-index: 30;
+  }
+  .sidebar-bottom {
+    gap: 12px;
+  }
+  .sidebar-bottom > .nav-item {
+    display: flex;
+    height: 36px;
+    width: 36px;
+  }
+
+  main {
+    padding: 18px 14px calc(var(--tab-bar) + 40px + env(safe-area-inset-bottom));
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .page-header {
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .page-header h1 {
+    font-size: 25px;
+  }
+
+  .phone-only {
+    display: inline-flex;
+  }
+
+  .tab-bar {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 40;
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 2px;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--line);
+    background: color-mix(in srgb, var(--paper) 96%, transparent);
+    backdrop-filter: blur(8px);
+  }
+  .tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-height: 48px;
+    padding: 4px 2px;
+    border-radius: 10px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    color: #737b6e;
+  }
+  .tab span {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+  }
+  .tab.selected {
+    color: #3e5743;
+    background: #e2e8d6;
+  }
+
+  .tab-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    display: flex;
+    align-items: flex-end;
+    background: #24311c55;
+    padding-bottom: calc(var(--tab-bar) + env(safe-area-inset-bottom));
+  }
+  .tab-sheet {
+    width: 100%;
+    max-height: 74dvh;
+    overflow-y: auto;
+    background: var(--paper);
+    border-radius: 16px 16px 0 0;
+    border-top: 1px solid var(--line);
+    padding: 14px 14px calc(20px + env(safe-area-inset-bottom));
+  }
+  .tab-sheet-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+  }
+  .tab-sheet-head strong {
+    font-size: 15px;
+  }
+  .tab-sheet-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .tab-sheet-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 48px;
+    padding: 8px 11px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #f7f6ee;
+    font-size: 12px;
+    font-weight: 500;
+    color: #4d5748;
+    text-align: start;
+  }
+  .tab-sheet-item.selected {
+    background: #e2e8d6;
+    border-color: #c9d4ba;
+    color: #3e5743;
+  }
+
+  /* Board: square, centred, never wider than the phone. */
+  .app.in-game .game-layout {
+    max-width: 100%;
+    gap: 14px;
+  }
+  .board-column {
+    width: 100%;
+  }
+  .app.in-game .board-frame {
+    width: min(100%, calc(100dvh - 300px));
+    margin-inline: auto;
+  }
+  .player-bar {
+    width: 100%;
+    height: 40px;
+    margin-bottom: 6px;
+    gap: 8px;
+  }
+  .board-frame + .player-bar {
+    margin-top: 8px;
+  }
+  .player-avatar {
+    width: 32px;
+    height: 32px;
+  }
+  .clock {
+    height: 34px;
+    min-width: 84px;
+    font-size: 21px;
+  }
+  .board-footer {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .board-footer .icon-button,
+  .replay-controls .icon-button {
+    width: 44px;
+    height: 44px;
+  }
+  .captured-strip {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    min-height: 14px;
+    font-size: 14px;
+    line-height: 1;
+    color: #6c7566;
+  }
+  .captured-strip .captured-label {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #98a08c;
+    margin-inline-end: 4px;
+  }
+
+  /* The move list becomes a bottom sheet in a live game. */
+  .app.in-game .game-panel {
+    position: fixed;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: 45;
+    max-height: 70dvh;
+    overflow-y: auto;
+    border-radius: 16px 16px 0 0;
+    border: 1px solid var(--line);
+    border-bottom: 0;
+    box-shadow: 0 -12px 40px #24311c1f;
+    transform: translateY(101%);
+    transition: transform 0.24s ease;
+    padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  }
+  .app.in-game.phone-sheet .game-panel {
+    transform: translateY(0);
+  }
+  .app.in-game .move-list {
+    height: auto;
+    max-height: 38dvh;
+  }
+  .move-sheet-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 44;
+    background: #24311c40;
+  }
+  .move-row {
+    grid-template-columns: 30px 1fr 1fr;
+    min-height: 40px;
+  }
+  .move-row button {
+    min-height: 34px;
+    font-size: 13px;
+  }
+
+  /* Touch: no small targets, no hover-only menus. */
+  button,
+  [role='button'],
+  a.nav-item,
+  select,
+  input[type='checkbox'],
+  input[type='radio'] {
+    touch-action: manipulation;
+  }
+  .icon-button {
+    min-width: 44px;
+    min-height: 44px;
+  }
+  .text-button {
+    min-height: 40px;
+  }
+  .header-actions .quiet-badge {
+    display: none;
+  }
+
+  /* Forms: 16px stops the phone zooming when the keyboard opens. */
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+    min-height: 44px;
+  }
+  textarea {
+    min-height: 96px;
+  }
+  .form-row,
+  .field-row {
+    flex-wrap: wrap;
+  }
+
+  /* Panels and cards go full width; tables stack. */
+  .game-panel,
+  .settings-panel,
+  .upgrade-panel,
+  .moderation-shell,
+  .analysis-layout,
+  .tournament-card,
+  .panel {
+    width: 100%;
+    max-width: 100%;
+  }
+  table {
+    display: block;
+    width: 100%;
+    overflow-x: auto;
+  }
+  thead {
+    display: none;
+  }
+  tbody,
+  tr,
+  td {
+    display: block;
+    width: 100%;
+  }
+  tr {
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    margin-bottom: 8px;
+    padding: 8px 10px;
+    background: #fbfaf3;
+  }
+  td {
+    border: 0;
+    padding: 3px 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    text-align: end;
+  }
+
+  /* Promotion picker: a large tap target strip. */
+  .promotion-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    align-items: flex-end;
+    background: #24311c5c;
+    padding-bottom: calc(12px + env(safe-area-inset-bottom));
+  }
+  .promotion-choices {
+    width: calc(100% - 20px);
+    margin: 0 auto;
+    gap: 8px;
+    padding: 12px;
+    border-radius: 14px;
+  }
+  .promotion-choices > button:not(.promotion-cancel) {
+    width: calc(25% - 6px);
+    min-height: 68px;
+  }
+  .promotion-cancel {
+    min-height: 44px;
+    font-size: 13px;
+  }
+}
+
+/* ---------- phone held sideways ---------- */
+@media (max-width: 960px) and (orientation: landscape) and (max-height: 540px) {
+  .sidebar {
+    display: none !important;
+  }
+  main {
+    padding-top: 10px;
+    padding-bottom: calc(env(safe-area-inset-bottom) + 8px);
+  }
+  .app.in-game .game-layout {
+    grid-template-columns: minmax(0, 1fr) minmax(210px, 40%);
+    align-items: start;
+    gap: 12px;
+  }
+  .app.in-game .board-frame {
+    width: auto;
+    max-width: 100%;
+    max-height: calc(100dvh - 118px);
+    margin-inline: 0;
+  }
+  .app.in-game .board-frame .board,
+  .app.in-game .board-frame > div {
+    max-height: calc(100dvh - 128px);
+  }
+  .app.in-game .game-panel {
+    position: static;
+    transform: none;
+    max-height: none;
+    border-radius: 11px;
+    border: 1px solid var(--line);
+    box-shadow: none;
+    padding-bottom: 0;
+  }
+  .app.in-game .move-list {
+    max-height: calc(100dvh - 210px);
+  }
+  .app.in-game .phone-only.board-sheet-toggle,
+  .app.in-game .move-sheet-backdrop {
+    display: none;
+  }
+  .tab-bar {
+    padding-bottom: calc(4px + env(safe-area-inset-bottom));
+  }
+  .tab {
+    min-height: 42px;
+  }
+  .tab span {
+    display: none;
+  }
+}
+
+/* ---------- tablets: keep two columns, widen targets ---------- */
+@media (min-width: 761px) and (max-width: 1024px) {
+  .board-column {
+    max-width: 520px;
+  }
+  .game-layout {
+    gap: 22px;
+  }
+}

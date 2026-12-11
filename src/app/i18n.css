@@ -1,0 +1,78 @@
+/* Language picker. Spacing is logical (inline-start/end) so a right-to-left
+   language can drop in later without a rewrite. */
+
+.language-picker {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fbfaf3;
+  padding: 16px 16px 12px;
+  margin-block-end: 18px;
+}
+
+.language-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-block-end: 12px;
+}
+
+.language-heading h3 {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0;
+}
+
+.language-heading p {
+  margin: 4px 0 0;
+  font-size: 11px;
+  color: #8a9280;
+}
+
+.language-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 8px;
+}
+
+.language-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: #f6f5ec;
+  font-size: 13px;
+  font-weight: 500;
+  color: #4b5546;
+  text-align: start;
+}
+
+.language-choice > span {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.language-choice em {
+  font-style: normal;
+  font-size: 10px;
+  color: #98a08c;
+}
+
+.language-choice.chosen {
+  border-color: #aebf9a;
+  background: #e4ead8;
+  color: #3b5236;
+}
+
+.language-note {
+  margin: 10px 0 0;
+  font-size: 10px;
+  color: #8a9280;
+  padding-inline-start: 2px;
+}
