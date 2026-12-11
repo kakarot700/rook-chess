@@ -1,0 +1,34 @@
+name: Import app source
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/import-source.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download archive
+        run: |
+          curl -sSL --retry 3 -o /tmp/src.zip "https://tmpfiles.org/dl/1796991385.4ea136c3d1feef20/w8AkFKBGxM6y/rook-chess-stageg.zip"
+          ls -l /tmp/src.zip
+          sha256sum /tmp/src.zip
+          echo "72b289e0e4408910e848557a52d9d46748691dd531f6db41c5312f7e979c1b11  /tmp/src.zip" | sha256sum -c -
+      - name: Unpack
+        run: |
+          unzip -o /tmp/src.zip -d .
+          ls -a
+      - name: Commit and push
+        run: |
+          git config user.name "rook-chess import"
+          git config user.email "sy3089682@gmail.com"
+          git add -A
+          git commit -m "Import rook-chess app source (Stage F baseline)" || echo "nothing to commit"
+          git push
