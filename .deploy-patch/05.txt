@@ -1,0 +1,110 @@
+e(false)
++  const [cpuElo, setCpuElo] = useState(COMPUTER_ELO_DEFAULT)
++  const [bots, setBots] = useState<BotRow[]>([])
++  const [botTiers, setBotTiers] = useState<BotTierRow[]>([])
++  const [botsLoading, setBotsLoading] = useState(true)
++  const [botsError, setBotsError] = useState('')
++  const [botEngine, setBotEngine] = useState<{
++    source: 'stockfish' | 'fallback'
++    detail: string
++  } | null>(null)
++  const [botThinking, setBotThinking] = useState(false)
++  const [notice, setNotice] = useState('')
++  const thinkingTimer = useRef<ReturnType<typeof setTimeout> | null>(null)
++  const [color, setColor] = useState<'w' | 'b' | 'random'>('random')
++  const [flipped, setFlipped] = useState(false)
++  const [sound, setSound] = useState(true)
++  const [preferences, setPreferences] =
++    useState<Preferences>(DEFAULT_PREFERENCES)
++  const [pendingMove, setPendingMove] = useState<{
++    from: Square
++    to: Square
++    promotion?: string
++    drop?: string
++  } | null>(null)
++  const [review, setReview] = useState<number | null>(null)
++  const [busy, setBusy] = useState(false)
++  const [error, setError] = useState('')
++  const [code, setCode] = useState('')
++  const [joinOpen, setJoinOpen] = useState(false)
++  const [confirm, setConfirm] = useState<
++    'resign' | 'abort' | 'help' | null
++  >(null)
++  const [copied, setCopied] = useState(false)
++  const [connection, setConnection] = useState('connecting')
++  const [peers, setPeers] = useState(0)
++  const [ready, setReady] = useState(false)
++  const moveList = useRef<HTMLDivElement>(null)
++  const dialog = useRef<HTMLElement>(null)
++  const now = useNow()
++  const offset = useRef(0),
++    lastRevision = useRef(-1),
++    gameId = useRef<string | null>(null),
++    audio = useRef<AudioContext | null>(null)
++  const current = practice ? publicGame(practice, 'practice-you', now) : game
++  const active = current?.status === 'playing',
++    waiting = current?.status === 'waiting'
++  const orientation: Color = (current?.seat === 'b') !== flipped ? 'b' : 'w'
++  const turn = (current?.fen.split(' ')[1] || 'w') as Color
++  const visible = useMemo(() => {
++    if (current && isRuleVariant(current.variant)) {
++      const snapshot = positionAt(
++        current.variant,
++        current.startFen,
++        current.moves,
++        review ?? current.moves.length,
++      )
++      if (snapshot)
++        return { fen: snapshot.fen, pgn: current.pgn, check: snapshot.check }
++    }
++    const chess = new Chess()
++    if (current?.pgn) chess.loadPgn(current.pgn)
++    if (review !== null) {
++      while (chess.history().length > review) chess.undo()
++    }
++    return { fen: chess.fen(), pgn: chess.pgn(), check: chess.inCheck() }
++  }, [
++    current?.pgn,
++    current?.variant,
++    current?.startFen,
++    current?.moves,
++    review,
++  ])
++  const explosions = useMemo(
++    () =>
++      current?.variant === 'atomic'
++        ? current.moves.map((_, index) =>
++            explodedSquares(
++              'atomic',
++              current.startFen,
++              current.moves,
++              index,
++            ),
++          )
++        : [],
++    [current?.variant, current?.startFen, current?.moves],
++  )
++  const accept = useCallback((next: PublicGame) => {
++    if (gameId.current !== next.id) {
++      gameId.current = next.id
++      lastRevision.current = -1
++      setReview(null)
++      setFlipped(false)
++    }
++    if (next.revision < lastRevision.current) return
++    lastRevision.current = next.revision
++    offset.current = next.serverNow - Date.now()
++    setGame(next)
++  }, [])
++  const applyPreferences = useCallback((next: Preferences) => {
++    const safe = coercePreferences(next)
++    setPreferences(safe)
++    setSound(safe.sound)
++  }, [])
++  const savePreferences = useCallback(
++    (next: Preferences) => {
++      applyPreferences(next)
++      // Guests keep the change for this session; the server refuses to store it.
++      void api('/settings', next).catch(() => {})
++    },
++    [app

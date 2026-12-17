@@ -1,0 +1,147 @@
+lyPreferences],
++  )
++  const refresh = useCallback(
++    async (id: string) => {
++      const next = await api<PublicGame>(`/games/${id}`)
++      if (gameId.current === id) accept(next)
++    },
++    [accept],
++  )
++  useEffect(() => {
++    if (!ready) return
++    let live = true
++    api<{ settings: Preferences }>('/settings')
++      .then((body) => {
++        if (live) applyPreferences(body.settings)
++      })
++      .catch(() => {
++        // Defaults stay applied; the Settings panel reports the failure.
++      })
++    return () => {
++      live = false
++    }
++  }, [ready, applyPreferences])
++  useEffect(() => {
++    setPendingMove(null)
++  }, [game?.revision])
++  useEffect(() => {
++    if (!ready || panel !== 'bots') return
++    let live = true
++    api<{
++      bots: BotRow[]
++      tiers: BotTierRow[]
++      engine?: { source: 'stockfish' | 'fallback'; detail: string }
++    }>('/bots')
++      .then((result) => {
++        if (!live) return
++        setBots(result.bots)
++        setBotTiers(result.tiers)
++        setBotEngine(result.engine ?? null)
++        setBotsError('')
++      })
++      .catch((e) => {
++        if (live) setBotsError((e as Error).message)
++      })
++      .finally(() => {
++        if (live) setBotsLoading(false)
++      })
++    return () => {
++      live = false
++    }
++  }, [ready])
++  useEffect(() => {
++    let live = true
++    api<Session>('/session', {})
++      .then(async (s) => {
++        if (!live) return
++        setSession(s)
++        setReadTrue)
++        const id = new URL(location.href).searchParams.get('game')
++        if (id) {
++          const next = await api<PublicGame>(`/games/${encodeURIComponent(id)}`)
++          gameId.current = id
++          if (live) ready(true)
++          if (live) accept(next)
++        }
++      })
++      .catch((e) => {
++        if (live) setError(e.message)
++      })
++    return () => {
++      live = false
++    }
++  }, [accept])
++  useEffect(() => {
++    if (!ready) return
++    let live = true
++    const load = () =>
++      api<PublicGame[]>('/games')
++        .then(result => {
++          if (live) setLobby(result)
++        })
++        .catch(() => {})
++    void load()
++    const timer = setInterval(() => {
++      if (!document.hidden) void load()
++    }, 8000)
++    return () => {
++      live = false
++      clearInterval(timer)
++    }
++  }, [ready, game?.id])
++  useEffect(() => {
++    if (!ready || panel !== 'history') return
++    api<{ games: PublicGame[]; stats: typeof stats }>('/history')
++      .then((result) => {
++        setGames(result.games)
++        setStats(result.stats)
++      })
++      .catch((e) => setError(e.message))
++  }, [ready, panel])
++  useEffect(() => {
++    if (!searching) return
++    let live = true
++    const check = () =>
++      api<{ game?: PublicGame; waiting?: boolean }>('/quickmatch')
++        .then((result) => {
++          if (!live || !result.game) return
++          setSearching(false)
++          setPractice(null)
++          accept(result.game)
++          setPanel('play')
++          window.scrollTo({ top: 0 })
++          history.replaceState(null, '', `?game=${result.game.id}`)
++        })
++        .catch((e) => {
++          if (!live) return
++          setSearching(false)
++          setError((e as Error).message)
++        })
++    const poll = setInterval(check, 1500)
++    const tick = setInterval(() => setWaited((value) => value + 1), 1000)
++    return () => {
++      live = false
++      clearInterval(poll)
++      clearInterval(tick)
++    }
++  }, [searching, accept])
++  useEffect(() => {
++    if (!boardOpen) return
++    let live = true
++    setBoardLoading(true)
++    api<{ rows: LeaderRow[] }>(`/leaderboard?pool=${boardPool}`)
++      .then((result) => {
++        if (live) setBoardRows(result.rows)
++      })
++      .catch((e) => {
++        if (live) setError((e as Error).message)
++      })
++      .finally(() => {
++        if (live) setBoardLoading(false)
++      })
++    return () => {
++      live = false
++    }
++  }, [boardOpen, boardPool])
++  useEffect(() => {
++    if (session && !session.
