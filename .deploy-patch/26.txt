@@ -1,0 +1,94 @@
++                      </button>
++                    </div>
++                  </div>
++                  <button
++                    className="primary"
++                    disabled={busy || !ready || days !== null || variant !== 'standard'}
++                    title={
++                      days !== null || variant !== 'standard'
++                        ? t('app.quickLive')
++                        : undefined
++                    }
++                    onClick={quick}
++                  >
++                    {busy ? (
++                      <LoaderCircle className="spin" size={18} />
++                    ) : (
++                      <Swords size={18} />
++                    )}
++                    {t('app.quickMatch')}
++                    <ArrowRight size={17} />
++                  </button>
++                  <button
++                    className="secondary"
++                    disabled={busy || !ready}
++                    onClick={() => create(true)}
++                  >
++                    <Users size={17} />{' '}
++                    {days ? t('app.dailyChallenge') : t('app.playOnline')}
++                  </button>
++                  <button
++                    className="secondary"
++                    disabled={busy || !ready}
++                    onClick={() => create(false)}
++                  >
++                    <Link2 size={17} />
++                    {t('app.inviteFriend')}
++                  </button>
++                  <button
++                    className="secondary"
++                    disabled={!ready}
++                    onClick={() => setPanel('bots')}
++                  >
++                    <BotIcon size={17} /> {t('app.playBotBtn')}
++                    <ArrowRight size={16} />
++                  </button>
++                  <div className="lobby">
++                   <div className="lobby-heading">
++                    <h3>{t('app.openGames')}</h3>
++                    <span className="count-badge">{lobby.length}</span>
++                    <button
++                      className="icon-button"
++                      title={t('app.joinCode')}
++                      aria-label={t('app.joinCode')}
++                      onClick={() => setJoinOpen(true)}
++                    >
++                      <Plus size={17} />
++                    </button>
++                  </div>
++                  {lobby.length ? (
++                    <div className="lobby-list">
++                      {lobby.map((g) => (
++                        <button
++                          key={g.id}
++                          onClick={() => join(g.id)}
++                          disabled={busy}
++                        >
++                          <div className="lobby-avatar">
++                            <Users size={16} />
++                          </div>
++                          <div>
++                            <strong>{(g.white || g.black)?.name}</strong>
++                            <span>
++                              {g.days
++                                ? t('app.perMove', { n: g.days, w: g.days === 1 ? t('app.dayWord') : t('app.daysWord') })
++                                : `${g.minutes} + ${g.increment}`}{' '}
++                              · {t('pool.' + g.pool)}
++                              {g.variant !== 'standard' &&
++                                ` · ${variantName(g.variant)}`}
++                            </span>
++                          </div>
++                          <ArrowRight size={17} />
++                        </button>
++                      ))}
++                    </div>
++                  ) : (
++                    <div className="empty-lobby">
++                      <Users size={24} strokeWidth={1.3} />
++                      <p>{t('app.noOpen')}</p>
++                    </div>
++                  )}
++                  <button
++                    className="text-button join-code"
++                    onClick={() => setJoinOpen(true)}
++          
