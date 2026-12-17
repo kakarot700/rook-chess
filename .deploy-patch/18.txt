@@ -1,0 +1,93 @@
+Round}`
++                            : ''}
++                            <div className="variant-state">
++                         <strong>{variantName(current.variant)}</strong>
++                         {current.variant === 'threecheck' && (
++                          <span>
++                            Checks: White {current.checks.w}, Black{' '}
++                            {current.checks.b} —
++                            first to three wins
++                          </span>
++                        )}
++                        {current.variant === 'hold' && (
++                          <span>{t('app.hordePawns', { n: pawnCount(visible.fen, 'w') })}</span>
++                        )}
++                        {current.variant === 'atomic' && (
++                          <span>
++                            Captures explode every adjacent piece except pawns.
++                          </span>
++                        )}
++                        {current.variant === 'antichess' && (
++                          <span>
++                            Captures are forced; lose every piece or take the king to
++                            win.
++                          </span>
++                        )}
++                        {current.variant === 'chess960' && (
++                          <span>
++                            Random back rank — castling rights:{' '}
++                            {current.startFen.split(' ')[2] === '-'
++                              ? 'none'
++                               : current.startFen.split(' ')[2]} (Chess960 rules).
++                          </span>
++                        )}
++                        {current.variant === 'crazyhouse' && (
++                          <span>
++                            Pockets — White{' '}
++                            {(() => {
++                              const pocket = pocket Counts(visible.fen, 'w')
++                              return `Q${pocket.queen} R${pocket.rook} B${pocket.bishop} N${pocket.knight} P${pocket.pawn}`
++                            })()}
++                            {' · '}Black{' '}
++                            {(() => {
++                              const pocket = pocketCounts(visible.fen, 'b')
++                              return `Q${pocket.queen} R${pocket.rook} B${pocket.bishop} N${pocket.knight} P${pocket.pawn}`
++                            })()}
++                            {' — captured pieces can be dropped.'}
++                          </span>
++                        )}
++                        {current.variant === 'racingkings' && (
++                          <span>
++                            White king {kingSquare('racingkings', visible.fen, 'w') ?? '—'}
++                            {' · '}Black king{' '}
++                            {kingSquare('racingkings', visible.fen, 'b') ?? '—'} — first
++                            king to the eighth rank wins.
++                          </span>
++                        )}
++                      </div>
++                    )}
++                    <div className="game-state">
++                      <span>
++                        <i
++                          className={`connection-dot ${connection === 'connected' || practice ? 'online' : ''}`}
++                        />
++                        {current.status === 'finished'
++                          ? t('app.gameComplete')
++                          : practice
++                            ? t('app.playingHouse')
++                            : current.botId
++                              ? t('app.botGame')
++                              : connection === 'connected'
++                                ? t('app.connected')
++                                : t('app.syncing')}
++                      </span>
++                      <span>
++                        {current.seat
++                          ? current.seat === 'w'
++                            ? t('app.youreWhite')
++                            : 'You’re black'
++                          : 'Spectating'}
++                      </span>
++                    </div>
++                    {current.status === 'finished' && (
++                      <div className="result-card">
++                        <Trophy size={25} strokeWidth={1.5} />
++                        <h3>
++                          {current.result === '½-½'
++                            ? t('app.drawWell')
++                            : t('app.winsLine', { name: current.result === '1-0' ? t('common.white') : t('common.black') })}
++                        </h3>
++                        <span>{current.reason}</span>
++                        <strong>{current.result}</strong>
++                        {ratingDelta && (
++                          <span classN
