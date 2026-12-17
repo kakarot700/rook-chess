@@ -1,0 +1,115 @@
+app.dismissNotice')}
++              onClick={() => setNotice('')}
++            >
++              <X size={14} />
++            </button>
++          </div>
++        )}
++        {error && (
++          <div className="error-banner" role="alert">
++            <span>{error === '__OFFLINE__' ? t('offline.action') : error}</span>
++            <button
++              className="icon-button"
++              aria-label={t('app.dismissError')}
++              onClick={() => setError('')}
++            >
++              <X size={16} />
++            </button>
++          </div>
++        )}
++        <Suspense fallback={null}>
++        {panel === 'settings' ? (
++          <SettingsPanel
++            onSaved={applyPreferences}
++            onOpenProfile={() => setPanel('profile')}
++            onOpenUpgrade={(reason) => {
++              setUpgradeReason(reason ?? '')
++              setPanel('upgrade')
++            }}
++          />
++        ) : panel === 'upgrade' ? (
++          <UpgradePanel reason={upgradeReason} />
++        ) : panel === 'moderation' ? (
++          <ModerationPanel />
++        ) : panel === 'watch' ? (
++          <WatchPanel
++            preferences={preferences}
++            initialGameId={watchTarget}
++            initialPlayer={watchPlayer}
++            onConsumeInitial={() => {
++              setWatchTarget('')
++              setWatchPlayer('')
++            }}
++          />
++        ) : panel === 'explorer' ? (
++          <ExplorerPanel
++            initialMoves={explorerSeed ?? undefined}
++            onOpenAnalysis={(seed) => {
++              setAnalysisSeed(seed)
++              setPanel('analysis')
++            }}
++            onPlayOpening={(seed) => {
++              setOpeningSeed(seed)
++              startPracticeWith(seed)
++            }}
++          />
++        ) : panel === 'calibration' ? (
++          <CalibrationPanel onOpenGame={(next) => openGame(next)} />
++        ) : panel === 'repertoire' ? (
++          <RepertoirePanel
++            preferences={preferences}
++            onOpenExplorer={() => setPanel('explorer')}
++          />
++        ) : panel === 'analysis' ? (
++          <AnalysisBoard
++            initialMoves={analysisSeed ?? undefined}
++            onOpenExplorer={(seed) => {
++              setExplorerSeed(seed)
++              setPanel('explorer')
++            }}
++          />
++        ) : panel === 'puzzles' ? (
++          <PuzzlesPanel onOpenProfile={() => setPanel('profile')} />
++        ) : panel === 'rush' ? (
++          <RushPanel onOpenProfile={() => setPanel('profile')} />
++        ) : panel === 'lessons' ? (
++          <LessonsPanel onOpenProfile={() => setPanel('profile')} />
++        ) : panel === 'tournaments' ? (
++          <TournamentsPanel
++            signedIn={!!session?.signedIn}
++            onOpenGame={(next) => openGame(next)}
++          />
++        ) : panel === 'challenges' ? (
++          <ChallengesPanel
++            onOpenGame={(next) => openGame(next)}
++            initialOpponent={challengeTarget}
++            onConsumeInitial={() => setChallengeTarget('')}
++          />
++        ) : panel === 'friends' ? (
++          <FriendsPanel
++            onChallenge={(username) => {
++              setChallengeTarget(username)
++              setPanel('challenges')
++            }}
++          />
++        ) : panel === 'messages' ? (
++          <MessagesPanel
++            onOpenProfile={(username) => {
++              setProfileTarget(username)
++              setPanel('profile')
++            }}
++            initialUsername={messageTarget}
++            onConsumeInitial={() => setMessageTarget('')}
++          />
++        ) : panel === 'forums' ? (
++          <ForumsPanel
++            onOpenProfile={(username) => {
++              setProfileTarget(username)
++              setPanel('profile')
++            }}
++          />
++        ) : panel === 'clubs' ? (
++          <ClubsPanel
++            onOpenProfile={(username) => {
++              setProfileTarget(username)
++              setPanel('profile')

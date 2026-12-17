@@ -1,0 +1,137 @@
++            }}
++          />
++        ) : panel === 'bots' ? (
++          <BotsPanel
++            bots={bots}
++            tiers={botTiers}
++            loading={botsLoading}
++            error={botsError}
++            busy={busy}
++            onStart={startBotGame}
++            cpuElo={cpuElo}
++            onCpuElo={setCpuElo}
++            onPractice={() => startPracticeWith(openingSeed)}
++            engineSource={botEngine?.source}
++            engineDetail={botEngine?.detail}
++          />
++        ) : panel === 'profile' ? (
++          <ProfilePanel
++            initialUsername={profileTarget}
++            onConsumeInitial={() => setProfileTarget('')}
++            onMessage={(username) => {
++              setMessageTarget(username)
++              setPanel('messages')
++            }}
++            onOpenWatch={(username) => {
++              setWatchPlayer(username)
++              setPanel('watch')
++            }}
++            onOpenWatchGame={(id) => {
++              setWatchTarget(id)
++              setPanel('watch')
++            }}
++          />
++        ) : (
++        <div className="game-layout">
++          <section className="board-column" aria-label={t('app.game')}>
++            <PlayerBar
++              color={topColor}
++              name={
++                player(topColor)?.name ||
++                (current ? t('app.waitingSomeone') : t('play.opponent'))
++              }
++              ms={clock(topColor)}
++              active={!!active && turn === topColor}
++              you={current?.seat === topColor}
++              waiting={waiting && !player(topColor)}
++              connected={peers > 1}
++              days={current?.days}
++              rating={
++                topColor === 'w' ? current?.whiteRating : current?.blackRating
++              }
++              botAvatar={botAvatar(topColor)}
++            />
++            {topCaptured.length > 0 && (
++              <div className="captured-strip phone-only" aria-label={t('board.captured')}>
++                <span className="captured-label">{t('board.captured')}</span>
++                {topCaptured.join('')}
++              </div>
++            )}
++            <Board
++              fen={visible.fen || blank.fen()}
++              pgn={visible.pgn}
++              moves={current?.moves.slice(
++                0,
++                review ?? current.moves.length,
++              )}
++              variant={current?.variant}
++              startFen={current?.startFen}
++              orientation={orientation}
++              turn={turn}
++              enabled={
++                !!active &&
++                current?.seat === turn &&
++                review === null &&
++                !busy &&
++                !pendingMove
++              }
++              pieceSet={preferences.pieces}
++              coordinates={preferences.coordinates}
++              onMove={move}
++            />
++            {pendingMove && (
++              <div className="move-confirm" role="group" aria-label={t('app.confirmMove')}>
++                <span>{t('app.confirmMoveQ')}</span>
++                <button className="primary-button" onClick={sendPendingMove}>
++                  Confirm move
++                </button>
++                <button
++                  className="text-button"
++                  onClick={() => setPendingMove(null)}
++                >
++                  Cancel
++                </button>
++              </div>
++            )}
++            <PlayerBar
++              color={bottomColor}
++              name={
++                player(bottomColor)?.name ||
++                (current ? t('app.waitingSomeone') : session?.name || t('app.youWord'))
++              }
++              ms={clock(bottomColor)}
++              active={!!active && turn === bottomColor}
++              you={!current || current?.seat === bottomColor}
++              waiting={waiting && !player(bottomColor)}
++              days={current?.days}
++              rating={
++                bottomColor === 'w'
++                  ? current?.whiteReating
++                  : current?.blackRating
++              }
++              botAvatar={botAvatar(bottomColor)}
++            />
++            {bottomCaptured.length > 0 && (
++              <div className="captured-strip phone-only" aria-label={t('board.captured')}>
++                <span className="captured-label">{t('board.captured')}</span>
++                {bottomCaptured.join('')}
++              </div>
++            )}
++            <div className="board-footer">
++              <span className={active || botThinking ? 'turn-status' : ''}>
++                {(Active || botThinking) && <i />}
++                {botThinking ? (
++                  <span className="bot-thinking">
++                    <LoaderCircle className="spin" size={12t} />
++                    {(current?.seat === 'w'
++                      ? current?.black?.name
++                      : current?.white?.name) ?? t('app.botLabel')}{' '}
++                    {t('app.thinking')}
++                  </span>
++                ) : review !== null ? (
++                  t('app.moveNOf', { n: Math.ceil(review / 2) })
++                ) : (
++                  status
++                )}
++              </span>
++              <div. >...
