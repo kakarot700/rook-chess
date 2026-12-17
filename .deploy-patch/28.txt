@@ -1,0 +1,120 @@
+rm(null)
++                      void action('abort')
++                    }}
++                  >
++                    Abort game
++                  </button>
++                </div>
++              </>
++            ) : (
++              <>
++                <Flag className="modal-symbol" size={26} />
++                <h2>{t('app.resignQ')}</h2>
++                <div className="modal-actions">
++                  <button
++                    className="secondary"
++                    autoFocus
++                    onClick={() => setConfirm(null)}
++                  >
++                    Keep playing
++                  </button>
++                  <button
++                    className="primary"
++                    onClick={() => {
++                      setConfirm(null)
++                      if (practice)
++                        setPractice(
++                          finish(practice, '0-1', 'Resignation', Date.now()),
++                        )
++                      else void action('resign')
++                    }}
++                  >
++                    Resign
++                  </button>
++                </div>
++              </>
++            )}
++          </section>
++        </div>
++      )}
++            {accountOpen && (
++        <AccountDialog
++          onClose={() => setAccountOpen(false)}
++          onDone={async () => {
++            setAccountOpen(false)
++            try {
++              setSession(await api<Session>('/session', {}))
++            } catch {
++              /* The next session check repairs it. */
++            }
++          }}
++        />
++      )}
++      {searching && (
++        <div className="modal-backdrop" onClick={cancelQuick}>
++          <section
++            className="modal"
++            role="dialog"
++            aria-modal="true"
++            aria-label={t('app.finding')}
++            onClick={(event) => event.stopPropagation()}
++            onKeyDown={(event) => {
++              if (event.key === 'Escape') cancelQuick()
++            }}
++          >
++            <LoaderCircle className="spin modal-symbol" size={28} />
++            <h2>{t('app.finding')}</h2>
++            <p>
++              {rated ? 'Rated' : 'Casual'} · {minutes} + {increment} ·{' '}
++              {t('pool.' + categoryFor(minutes, increment))}
++            </p>
++            <p className="searching-note">
++              Searching for {waited}s. The rating range widens while you wait.
++            </p>
++            <button className="secondary" onClick={cancelQuick}>
++              Cancel search
++            </button>
++          </section>
++        </div>
++      )}
++      {boardOpen && (
++        <div className="modal-backdrop" onClick={() => setBoardOpen(false)}>
++          <section
++            className="modal leaderboard-modal"
++            role="dialog"
++            aria-modal="true"
++            aria-label={t('nav.leaderboard')}
++            onClick={(event) => event.stopPropagation()}
++            onKeyDown={(event) => {
++              if (event.key === 'Escape') setBoardOpen(false)
++            }}
++          >
++            <LeaderboardPanel
++              rows={boardRows}
++              pool={boardPool}
++              loading={boardLoading}
++              onPool={setBoardPool}
++              onClose={() => setBoardOpen(false)}
++            />
++          </section>
++        </div>
++      )}
++      {reviewOpen && (
++        <Suspense fallback={null}>
++        <div className="modal-backdrop" onClick={closeReview}>
++          <section
++            className="modal review-modal"
++            role="dialog"
++            aria-modal="true"
++            aria-label={t('watch.review')}
++            onClick={(event) => event.stopPropagation()}
++            onKeyDown={(event) => {
++              if (event.key === 'Escape') closeReview()
++            }}
++          >
++            {current ? (
++              <ReviewPanel
++                game={{
++                  id: current.id,
++                  pgn: current.pgn,
++             
