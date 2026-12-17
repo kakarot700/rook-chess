@@ -4,7 +4,8 @@ on:
   push:
     branches: [main]
     paths:
-      - '.deploy-patch/**'
+      - '.github/workflows/apply-livegap.yml'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -19,21 +20,23 @@ jobs:
         with:
           bun-version: latest
 
-      - name: Apply patch if present
+      - name: Download, verify and apply patch
         run: |
           set -euo pipefail
-          if ! ls .deploy-patch/*.txt >/dev/null 2>&1; then
-            echo "No patch chunks present; nothing to do."
+          if ! grep -q PLACEHOLDER_APP src/app/App.tsx; then
+            echo 'Patch already applied.'
             exit 0
           fi
-          cat .deploy-patch/*.txt > /tmp/livegap.patch
+          curl -fsSL --retry 3 --retry-delay 5 'https://tmpfiles.org/dl/1797537798.84d178e2e1272634/wbAzGtiicXcP/livegap.patch' -o /tmp/livegap.patch
+          echo '216d83194b133b782deefd1c3fd163a6be73f2d4f1e9337f65bbddd636d5bdab  /tmp/livegap.patch' | sha256sum -c -
           git apply --whitespace=nowarn /tmp/livegap.patch
 
       - name: Verify build
         run: |
           set -euo pipefail
-          if ! ls .deploy-patch/*.txt >/dev/null 2>&1; then
-            exit 0
+          if grep -q PLACEHOLDER_APP src/app/App.tsx; then
+            echo 'Patch did not apply'
+            exit 1
           fi
           bun install
           bun run typecheck
@@ -42,16 +45,16 @@ jobs:
       - name: Commit and push
         run: |
           set -euo pipefail
-          if ! ls .deploy-patch/*.txt >/dev/null 2>&1; then
-            exit 0
+          if grep -q PLACEHOLDER_APP src/app/App.tsx; then
+            exit 1
           fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           rm -rf .deploy-patch
           git add -A
           if git diff --cached --quiet; then
-            echo "Nothing to commit."
+            echo 'Nothing to commit.'
             exit 0
           fi
-          git commit -m "Apply full live-gap files: App.tsx, styles.css, worker index"
+          git commit -m 'Apply full live-gap files: App.tsx, styles.css, worker index'
           git push
