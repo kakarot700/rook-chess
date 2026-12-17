@@ -1,0 +1,81 @@
+                 (review ?? count) + 1 >= count
++                                  ? null
++                                  : (review ?? count) + 1,
++                              )
++                            }
++                          >
++                            <ChevronRight size={19} />
++                          </button>
++                          <button
++                            className="icon-button"
++                            aria-label={t('app.liveBoard')}
++                            disabled={review === null}
++                            onClick={() => setReview(null)}
++                          >
++                            <ChevronLast size={19} />
++                          </button>
++                        </div>
++                      </>
++                    )}
++                    {!practice && !current.botId && (game || current.seat) && (
++                      <section className="chat">
++                        <button
++                          className="chat-heading"
++                          onClick={() => setChatOpen(!chatOpen)}
++                          aria-expanded={chatOpen}
++                        >
++                          <span>
++                            <MessageCircle size={14} /> {t('app.chat')}
++                          </span>
++                          <small>
++                            {chat.length ? `${chat.length}  ` : ''}
++                            {chatOpen ? t('app.hide') : t('app.show')}
++                          </small>
++                        </button>
++                        {chatOpen && (
++                          <>
++                            <div className="chat-log">
++                              {chat.length ? (
++                                chat.map((m) => (
++                                  <div
++                                    key={m.id}
++                                    className={`chat-line ${m.mine ? 'mine' : ''}`}
++                                  >
++                                    <strong>{m.mine ? t('app.youWord') : m.name}</strong>
++                                    <span>{m.body}</span>
++                                  </div>
++                                ))
++                              ) : (
++                                <p className="chat-empty">
++                                  {current.seat
++                                    ? 'Say hello. Messages are visible to both players.'
++                                    : 'Spectators can follow the players’ chat.'}
++                                </p>
++                              )}
++                            </div>
++                            {current.seat ? (
++                              <>
++                                <form
++                                  className="chat-form"
++                                  onSubmit={(e) => {
++                                    e.preventDefault()
++                                    sendChat(chatText)
++                                  }}
++                                >
++                                  <input
++                                    value={chatText}
++                                    maxLength={300}
++                                    placeholder={t('app.message')}
++                                    aria-label={t('app.chatMessage')}
++                                    onChange={(e) => setChatText(e.target.value)}
++                                  />
++                                  <button
++                                    disabled={chatBusy || !chatText.trim()}
++                                    aria-label={t('app.sendMessage')}
++                                  >
++                                    <ArrowRight size={15} />
++                                  </button>
++                                </form>
++                                {!chat.length && (
++                                  <div className="chat-quick">
++                                  
