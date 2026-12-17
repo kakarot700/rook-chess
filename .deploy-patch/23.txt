@@ -1,0 +1,86 @@
+  {['Good luck!', 'Nice move!', 'Good game!'].map(
++                                      (phrase) => (
++                                        <button
++                                          key={phrase}
++                                          onClick={() => sendChat(phrase)}
++                                          disabled={chatBusy}
++                                        >
++                                          {phrase}
++                                        </button>
++                                      ),
++                                    )}
++                                  </div>
++                                )}
++                              </>
++                            ) : (
++                              <p className="chat-empty">
++                                Only seated players can send messages.
++                              </p>
++                            )}
++                          </>
++                        )}
++                      </section>
++                    )}
++                    {!practice && current.takebackOffer && active && (
++                      <div className="draw-notice">
++                        {current.takebackOffer === current.seat ? (
++                          <span>{t('app.takebackReq')}</span>
++                        ) : (
++                          <>
++                            <span>{t('app.takebackQ')}</span>
++                            <buttoonClick={() => action('takeback')}>
++                              Accept
++                            </button>
++                            <button onClick={() => action('takeback-decline')}>
++                              Decline
++                            </button>
++                          </>
++                        )}
++                      </div>
++                    )}
++                    {current.drawOffer && active && (
++                      <div className="draw-notice">
++                        {current.drawOffer === current.seat ? (
++                          <span>{t('app.drawOfferedWait')}</span>
++                       ) : current.seat ? (
++                          <>
++                            <span>{t('app.drawQ')}</span>
++                            <button onClick={() => action('draw')}>
++                              Accept
++                            </button>
++                            <button onClick={() => action('decline')}>
++                              Decline
++                            </button>
++                          </>
++                        ) : (
++                          <span>
++                            Draw offered by{' '}
++                            {current.drawOffer === 'w' ? 'White' : 'Black'} —
++                            only the players can answer it.
++                          </span>
++                        )}
++                      </div>
++                    )}
++                    {active && current.seat && (
++                      <div className="game-actions">
++                        {!practice && current.moves.length === 0 && (
++                          <button
++                            onClick={() => setConfirm('abort')}
++                            disabled={busy}
++                          >
++                            <X size={15} />
++                            Abort
++                          </button>
++                        )}
++                        {!practice && (
++                          <button
++                            onClick={() => action('draw')}
++                            disabled={busy || !!current.drawOffer}
++                          >
++                            <span className="draw-icon">½</span>{t('app.offerDraw')}
++                          </button>
++                        )}
++                        {!practice && current.moves.length > 0 && (
++                          <button
++                            onClick={() => action('takeback')}
++                            disabl
