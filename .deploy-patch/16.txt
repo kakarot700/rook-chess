@@ -1,0 +1,29 @@
+urrent?.whiteRating
++                  : current?.blackRating
++              }
++              botAvatar={botAvatar(bottomColor)}
++            />
++            {bottomCaptured.length > 0 && (
++              <div className="captured-strip phone-only" aria-label={t('board.captured')}>
++                <span className="captured-label">{t('board.captured')}</span>
++                {bottomCaptured.join('')}
++              </div>
++            )}
++            <div className="board-footer">
++              <span className={active || botThinking ? 'turn-status' : ''}>
++                {(active || botThinking) && <i />}
++                {botThinking ? (
++                  <span className="bot-thinking">
++                    <LoaderCircle className="spin" size={12} />
++                    {(current?.seat === 'w'
++                      ? current?.black?.name
++                      : current?.white?.name) ?? t('app.botLabel')}{' '}
++                    {t('app.thinking')}
++                  </span>
++                ) : review !== null ? (
++                  t('app.moveNOf', { n: Math.ceil(review / 2) })
++                ) : (
++                  status
++                )}
++              </span>
++              <div. >...
