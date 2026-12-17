@@ -1,0 +1,113 @@
+className={panel === 'analysis' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('analysis')}
++          >
++            <Cpu size={19} />
++            {t('nav.analysis')}
++          </button>
++          <button
++            className={panel === 'puzzles' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('puzzles')}
++          >
++            <Puzzle size={19} />
++            {t('nav.puzzles')}
++          </button>
++          <button
++            className={panel === 'explorer' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('explorer')}
++          >
++            <BookOpen size={19} />
++            {t('nav.explorer')}
++          </button>
++          <button
++            className={panel === 'repertoire' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('repertoire')}
++          >
++            <GraduationCap size={19} />
++            {t('nav.repertoire')}
++          </button>
++          <button
++            className={panel === 'calibration' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('calibration')}
++          >
++            <ShieldCheck size={19} />
++            {t('nav.calibration')}
++          </button>
++          <button
++            className={panel === 'rush' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('rush')}
++          >
++            <Zap size={19} />
++            {t('nav.rush')}
++          </button>
++          <button
++            className={panel === 'lessons' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('lessons')}
++          >
++            <GraduationCap size={19} />
++            {t('nav.lessons')}
++          </button>
++          <button
++            className={
++              panel === 'tournaments' ? 'nav-item selected' : 'nav-item'
++            }
++            onClick={() => setPanel('tournaments')}
++          >
++            <Crown size={19} />
++            {t('nav.tournaments')}
++          </button>
++          <button
++            className={
++              panel === 'challenges' ? 'nav-item selected' : 'nav-item'
++            }
++            onClick={() => setPanel('challenges')}
++          >
++            <Swords size={19} />
++            {t('nav.challenges')}
++          </button>
++          <button
++            className={panel === 'friends' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('friends')}
++          >
++            <UserPlus size={19} />
++            {t('nav.friends')}
++          </button>
++          <button
++            className={panel === 'messages' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('messages')}
++          >
++            <MessageCircle size={19} />
++            {t('nav.messages')}
++          </button>
++          <button
++            className={panel === 'forums' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('forums')}
++          >
++            <MessageSquare size={19} />
++            {t('nav.forums')}
++          </button>
++          <button
++            className={panel === 'clubs' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('clubs')}
++          >
++            <Shield size={19} />
++            {t('nav.clubs')}
++          </button>
++          <button
++            className={panel === 'profile' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('profile')}
++          >
++            <Users size={19} />
++            {t('nav.profile')}
++          </button>
++          <button
++            className={panel === 'settings' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('settings')}
++          >
++            <Cog size={19} />
++            {t('nav.settings')}
++          </button>
++          <button
++            className={panel === 'upgrade' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => {
++              setUpgradeReason('')
++              setPanel('

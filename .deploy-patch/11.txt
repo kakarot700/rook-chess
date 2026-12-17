@@ -1,0 +1,95 @@
+s.length || 0
++  const clock = (side: Color) =>
++    current
++      ? remaining(current, side, practice ? now : now + offset.current)
++      : minutes * 60000
++  const topColor = orientation === 'w' ? 'b' : 'w',
++    bottomColor = orientation
++  const player = (side: Color) =>
++    current ? (side === 'w' ? current.white : current.black) : null
++  // The bot sits opposite you, so its seat is the other colour.
++  const botSeat: Color | null =
++    current?.bot && current.seat ? (current.seat === 'w' ? 'b' : 'w') : null
++  const botAvatar = (side: Color) =>
++    botSeat === side ? (current?.bot?.avatar ?? null) : null
++  const opponentLabel =
++    (current?.seat === 'w' ? current?.black?.name : current?.white?.name) ??
++    'your opponent'
++  const status = waiting
++    ? t('app.waitingPlayer')
++    : current?.status === 'finished'
++      ? current.reason
++      : active
++        ? visible.check
++          ? t('app.check')
++          : turn === current?.seat
++            ? t('app.yourMove')
++            : t('app.theirMove')
++        : ''
++  const ratingDelta = (() => {
++    if (!current?.rated || !current.seat) return ''
++    const before =
++      current.seat === 'w' ? current.whiteRating : current.blackRating
++    const after =
++      current.seat === 'w' ? current.whiteRatingAfter : current.blackRatingAfter
++    if (before == null || after == null) return ''
++    const delta = after - before
++    return `${delta >= 0 ? '+' : ''}${delta} · ${after}`
++  })()
++  const titlePanel = panel === 'history' ? 'games' : panel
++  const headerTitleKey = `panel.${titlePanel}` as TranslationKey
++  const headerSubKey = `sub.${titlePanel}` as TranslationKey
++  const topCaptured = capturedBy(visible.fen || blank.fen(), topColor)
++  const bottomCaptured = capturedBy(visible.fen || blank.fen(), bottomColor)
++  return (
++    <div
++      className={`app ${phoneSheet ? 'phone-sheet ' : ''}${themeClass(preferences.theme)} ${!current || waiting || panel === 'history' || panel === 'watch' || panel === 'puzzles' || panel === 'rush' || panel === 'explorer' || panel === 'repertoire' || panel === 'calibration' || panel === 'lessons' || panel === 'tournaments' || panel === 'challenges' || panel === 'friends' || panel === 'messages' || panel === 'forums' || panel === 'clubs' || panel === 'profile' || panel === 'settings' || panel === 'bots' || panel === 'upgrade' || panel === 'moderation' ? 'setup' : 'in-game'}`}
++    >
++      <aside className="sidebar">
++        <a
++          className="brand"
++          href="/"
++          onClick={(e) => {
++            e.preventDefault()
++            home()
++          }}
++        >
++          <svg viewBox="0 0 40 40" aria-hidden="true">
++            <path d="M9 7h6v6h3V7h4v6h3V7h6v12l-5 5v8H14v-8l-5-5zM11 34h18" />
++          </svg>
++          <span>
++            rook<span className="brand-period">.</span>
++          </span>
++        </a>
++        <nav aria-label={t('app.mainNav')}>
++          <button
++            className={panel === 'play' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('play')}
++          >
++            <Swords size={19} />
++            {t('nav.play')}
++            <ArrowRight className="nav-arrow" size={16} />
++          </button>
++          <button
++            className={panel === 'history' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('history')}
++          >
++            <History size={19} />
++            {t('nav.games')}
++          </button>
++          <button
++            className={panel === 'watch' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('watch')}
++          >
++            <Eye size={19} />
++            {t('nav.watch')}
++          </button>
++          <button
++            className={panel === 'bots' ? 'nav-item selected' : 'nav-item'}
++            onClick={() => setPanel('bots')}
++          >
++            <BotIcon size={19} />
++            {t('nav.bots')}
++          </button>
++          <button
++            

@@ -1,0 +1,128 @@
+>(null)
++  useEffect(() => {
++    const live = current
++    if (!ready || !live || live.status !== 'playing' || !live.botId) return
++    if (!live.seat) return
++    const botSeat = live.seat === 'w' ? 'b' : 'w'
++    if (live.fen.split(' ')[1] !== botSeat) return
++    if (botResume.current === live.id) return
++    botResume.current = live.id
++    showThinking()
++    api<PublicGame>(`/games/${live.id}/bot`, {})
++      .then((next) => {
++        if (gameId.current === live.id) accept(next)
++      })
++      .catch(() => {
++        botResume.current = null
++      })
++      .finally(hideThinking)
++  }, [ready, current?.id, current?.revision, current?.status, current?.fen])
++  const reopenBot = (snapshot: PublicGame) => {
++    if (!snapshot.botId || !snapshot.seat) return
++    void startBotGame(
++      snapshot.botId,
++      snapshot.seat === 'w' ? 'b' : 'w',
++      snapshot.minutes || 10,
++      snapshot.increment,
++    )
++  }
++  const startPracticeWith = (seed: string[] | null) => {
++    if (variant !== 'standard') return
++    const game = newGame(
++      { id: 'practice-you', name: session?.name || 'You', sub: null },
++      { minutes, increment, public: false, color: 'w' },
++      now,
++    )
++    let seeded = game
++    if (seed && seed.length) {
++      const chess = new Chess()
++      const played: string[] = []
++      for (const san of seed) {
++        try {
++          chess.move(san)
++          played.push(san)
++        } catch {
++          break
++        }
++      }
++      if (played.length) {
++        seeded = {
++          ...game,
++          fen: chess.fen(),
++          moves: played,
++          checks: { w: 0, b: 0 },
++        }
++      }
++    }
++    setPractice({
++      ...seeded,
++      black: { id: 'practice-computer', name: 'Stockfish 19', sub: null },
++      status: 'playing',
++    })
++    setReview(null)
++    setFlipped(false)
++    setGame(null)
++    gameId.current = null
++    setPanel('play')
++    window.scrollTo({ top: 0 })
++    history.replaceState(null, '', location.pathname)
++  }
++  const closeReview = () => {
++    setReviewOpen(false)
++    setReviewLoading(false)
++  }
++  // The report lives on the server: show a stored one at once, ask the server
++  // to analyse the game only when there is none (or on a forced re-run).
++  const loadReview = async (id: string, force = false) => {
++    setReviewError('')
++    setReviewLoading(true)
++    try {
++      if (!force) {
++        const stored = await api<{ report: GameReview | null }>(
++          `/games/${id}/analysis`,
++        )
++        if (stored.report) {
++          setGameReview(stored.report)
++          return
++        }
++      }
++      const response = await fetch(
++        `/api/games/${id}/analyze${force ? '?force=1' : ''}`,
++        { method: 'POST', headers: { 'content-type': 'application/json' }, body: '{}' },
++      )
++      const body = (await response.json()) as { report?: GameReview; error?: string }
++      if (!response.ok || !body.report)
++        throw new Error(body.error || 'The analysis failed.')
++      setGameReview(body.report)
++    } catch (e) {
++      setReviewError((e as Error).message === '__OFFLINE__' ? t('offline.action') : (e as Error).message)
++    } finally {
++      setReviewLoading(false)
++    }
++  }
++  const startReview = () => {
++    if (!current || !current.moves.length) return
++    if (!supportsReview(current.variant)) return
++    setReviewOpen(true)
++    setGameReview(null)
++    void loadReview(current.id)
++  }
++  const home = () => {
++    setGame(null)
++    setPractice(null)
++    gameId.current = null
++    setPanel('play')
++    setReview(null)
++    setError('')
++    history.replaceState(null, '', location.pathname)
++  }
++  const copy = () =>
++    run(async () => {
++      await navigator.clipboard.writeText(
++        `${location.origin}/?game=${current!.id}`,
++      )
++      setCopied(true)
++      setTimeout(() => setCopied(false), 2200)
++    })
++  const [accountOpen, setAccountOpen] = useState(false)
++  const count = current?.move
