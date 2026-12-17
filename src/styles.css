@@ -3241,3 +3241,25 @@ main {
 .lesson-chapter-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .lesson-chapter-head span{font-size:11px;color:#7c8471}
 .lesson-continue{margin-top:14px}
+
+.account-form {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.account-form label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.account-form input {
+  border: 1px solid #c9ccb8;
+  border-radius: 8px;
+  padding: 9px 10px;
+  font: inherit;
+  background: #fff;
+}
+.account-modal .text-button {
+  margin-top: 12px;
+}

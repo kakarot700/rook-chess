@@ -228,7 +228,7 @@ export function registerAccountRoutes(app: Hono<any>) {
     const candidate = await deriveKey(body.password, salt, iterations)
     if (!account || !sameText(candidate, account.pass_hash))
       return c.json({ error: 'Check your username and password.' }, 401)
-    const token = await newSession(db, id)
+    const token = await newSession(db, account.id)
     setAccountCookie(c, c.env.APP_ORIGIN, token)
     return c.json({
       signedIn: true,

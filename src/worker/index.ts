@@ -145,7 +145,17 @@ import { Chess } from 'chess.js'
 import {
   createRealtimeTicket,
   publishRealtime,
-} from '../../freebuff-realtime/server.js'
+  RookRealtime,
+} from './realtime'
+import {
+  ACCOUNTS_SCHEMA,
+  accountCookieName,
+  accountForToken,
+  playerForAccount,
+  registerAccountRoutes,
+} from './accounts'
+
+export { RookRealtime }
 
 type Env = {
   ASSETS: Fetcher
@@ -435,6 +445,7 @@ function initialize(db: D1Database) {
         ...I18N_SCHEMA.map((statement) => db.prepare(statement)),
         ...FAIRPLAY_SCHEMA.map((statement) => db.prepare(statement)),
         ...RATING_SCHEMA.map((statement) => db.prepare(statement)),
+        ...ACCOUNTS_SCHEMA.map((statement) => db.prepare(statement)),
       ])
       .then(async () => {
         // Older databases were created before tournament columns existed, so
@@ -1903,7 +1914,22 @@ app.use('/api/*', async (c, next) => {
           .first<{ id: string; name: string }>()
       : null
   const user = await authFor(c.env)?.getUser(c.req.raw)
-  if (stored) {
+  // Native account session (this app's own accounts). It wins over the
+  // guest cookie: the account keeps its name, ratings and progress.
+  const account = await accountForToken(
+    c.env.DB,
+    getCookie(c, accountCookieName(c.env.APP_ORIGIN)),
+  ).catch(() => null)
+  if (account) {
+    const guest: Player = stored
+      ? { ...stored, sub: `acct:${account.id}` }
+      : {
+          id: account.id,
+          name: account.display_name,
+          sub: `acct:${account.id}`,
+        }
+    c.set('player', playerForAccount(account, guest))
+  } else if (stored) {
     // A claimed guest profile carries its own stable subject once it is
     // bound, so ratings and placement can attach to it. The signed-in
     // Freebuff subject, when present, still wins.
@@ -1991,8 +2017,10 @@ app.post('/api/session', async (c) => {
   }
   return c.json({
     name: player.name,
-    signedIn: !!user,
-    authEnabled: !!c.env.FREEBUFF_CLIENT_ID,
+    // Signed in means a native account or a Freebuff identity when its
+    // values are set. Native accounts are always available.
+    signedIn: !!(player.sub && player.sub.startsWith('acct:')) || !!user,
+    authEnabled: true,
     realtime,
     ratings: player.sub ? await ratingsFor(c.env.DB, player.sub) : null,
   })
@@ -7981,6 +8009,7 @@ app.post('/api/realtime/ticket', async (c) => {
   )
 })
 registerMembershipRoutes(app)
+registerAccountRoutes(app)
 registerModerationRoutes(app)
 registerI18nRoutes(app)
 registerFairplayRoutes(app)
@@ -7996,7 +8025,7 @@ app.notFound((c) =>
   c.req.path.startsWith('/auth/')
     ? c.json(
         {
-          error: 'Sign in with Freebuff has not been enabled for this preview.',
+          error: 'Native accounts are used here. Use the Sign in form.',
         },
         503,
       )
@@ -8006,6 +8035,19 @@ app.notFound((c) =>
 )
 export default {
   fetch(request: Request, env: Env, ctx: ExecutionContext) {
+    // In-app live socket: upgrade requests go straight to the hub class.
+    // The ticket was minted by the ticket route after a membership check.
+    if (
+      new URL(request.url).pathname === '/.well-known/rook/realtime' &&
+      request.headers.get('Upgrade')?.toLowerCase() === 'websocket'
+    ) {
+      if (!env.REALTIME)
+        return Response.json(
+          { error: 'Realtime unavailable.' },
+          { status: 503 },
+        )
+      return env.REALTIME.get(env.REALTIME.idFromName('hub')).fetch(request)
+    }
     const handler = (req: Request) => Promise.resolve(app.fetch(req, env, ctx))
     return authFor(env)?.wrap(handler)(request) ?? handler(request)
   },

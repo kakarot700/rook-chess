@@ -354,6 +354,8 @@ async function callHub(
       body: JSON.stringify(body),
     }),
   )
+  if (!response.ok)
+    throw new Error('Realtime request failed (' + response.status + ').')
   return response
 }
 
@@ -367,17 +369,12 @@ export async function createRealtimeTicket(
     presence: boolean
   },
 ) {
-  const response = await callHub(env, '/ticket', options)
-  if (!response.ok)
-    throw new Error('Realtime request failed (' + response.status + ').')
-  return response.json()
+  return (await callHub(env, '/ticket', options)).json()
 }
 
 export async function publishRealtime(
   env: { REALTIME?: DurableObjectNamespace },
   options: { room: string; event: string; data: unknown },
 ) {
-  const response = await callHub(env, '/publish', options)
-  if (!response.ok)
-    throw new Error('Realtime request failed (' + response.status + ').')
+  await callHub(env, '/publish', options)
 }
