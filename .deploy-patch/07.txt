@@ -1,0 +1,142 @@
+signedIn) setRated(false)
++  }, [session])
++  useEffect(() => {
++    if (variant !== 'standard') setRated(false)
++  }, [variant])
++  useEffect(() => {
++    if (days !== null) setVariant('standard')
++  }, [days])
++
++  useEffect(() => {
++    if (
++      !game ||
++      practice ||
++      game.status === 'cancelled' ||
++      game.rematchGameId
++    )
++      return
++    const id = game.id
++    const sync = () => {
++      if (!document.hidden)
++        void refresh(id).catch(() => {
++          /* The next snapshot repairs transient HTTP failures. */
++        })
++    }
++    const timer = setInterval(sync, 4000)
++    window.addEventListener('online', sync)
++    document.addEventListener('visibilitychange', sync)
++    const socket =
++      session?.realtime && game.seat
++        ? connectRealtime({
++            room: `game:${id}`,
++            onStatus: (status: string) => setConnection(status),
++            onMessage: (message: {
++              type: string
++              members?: unknown[]
++              userId?: string | null
++            }) => {
++              if (
++                message.type === 'ready' ||
++                (message.type === 'broadcast' && message.userId === null)
++              )
++                sync()
++              if (message.type === 'presence')
++                setPeers(message.members?.length || 0)
++            },
++          })
++        : null
++    return () => {
++      clearInterval(timer)
++      socket?.close()
++      window.removeEventListener('online', sync)
++      document.removeEventListener('visibilitychange', sync)
++      setPeers(0)
++    }
++  }, [
++    game?.id,
++    game?.seat,
++    game?.status,
++    game?.rematchGameId,
++    practice !== null,
++    ready,
++    session?.realtime,
++    refresh,
++  ])
++  const rematchId = practice ? null : game?.rematchGameId || null
++  useEffect(() => {
++    if (!rematchId) return
++    let live = true
++    api<PublicGame>(`/games/${rematchId}`)
++      .then((next) => {
++        if (live) openGame(next)
++      })
++      .catch(() => {
++        /* The rematch stays available from the finished game. */
++      })
++    return () => {
++      live = false
++    }
++  }, [rematchId])
++  useEffect(() => {
++    if (!game || practice || game.botId) {
++      setChat([])
++      return
++    }
++    const id = game.id
++    let live = true
++    const load = () =>
++      api<{ messages: ChatMessage[] }>(`/games/${id}/chat`)
++        .then((result) => {
++          if (live) setChat(result.messages)
++        })
++        .catch(() => {
++          /* Chat retries on the next poll. */
++        })
++    void load()
++    const timer = setInterval(() => {
++      if (!document.hidden) void load()
++    }, 4000)
++    return () => {
++      live = false
++      clearInterval(timer)
++    }
++  }, [game?.id, practice !== null])
++  useEffect(() => {
++    if (!practice || practice.status !== 'playing' || turn !== 'b') return
++    const snapshot = practice
++    const chess = new Chess()
++    if (snapshot.pgn) chess.loadPgn(snapshot.pgn)
++    let liveEngine: { cancel: () => void } | null = null
++    let live = true
++    void import('./computer').then(({ computerTurn }) => {
++      if (!live) return
++      const engine = computerTurn({ fen: chess.fen(), elo: cpuElo })
++      liveEngine = engine
++    void engine.result.then((best) => {
++      if (!live || !best) return
++      const move = chess.move(best)
++      if (!move) return
++      setPractice((previous) =>
++        previous?.revision === snapshot.revision
++          ? {
++              ...moveGame(
++                previous,
++                'practice-computer',
++                move.from,
++                move.to,
++                move.promotion,
++                Date.now(),
++              ),
++              revision: previous.revision + 1,
++            }
++          : previous,
++      )
++    })
++      return () => {
++        live = false
++        liveEngine?.cancel()
++      }
++    })
++    return () => {
++      live = false
++      liveEngine?.cance
