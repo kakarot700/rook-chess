@@ -1,0 +1,82 @@
+ocument.createElement('a')
++                                a.href = url
++                                a.download = 'rook-game.pgn'
++                                a.click()
++                                URL.revokeObjectURL(url)
++                              }}
++                            >
++                              Export
++                            </button>
++                          )}
++                        </div>
++                        <div className="move-list" ref={moveList}>
++                          {count ? (
++                            Array.from(
++                              { length: Math.ceil(count / 2) },
++                              (_, i) => (
++                                <div className="move-row" key={i}>
++                                  <span>{i + 1}.</span>
++                                  {[i * 2, i * 2 + 1].map((index) => (
++                                    <button
++                                      key={index}
++                                      disabled={!current.moves[index]}
++                                      className={
++                                        (review ?? count) === index + 1
++                                          ? 'current-move'
++                                          : ''
++                                      }
++                                      onClick={() =>
++                                        setReview(
++                                          index + 1 === count
++                                            ? null
++                                            : index + 1,
++                                        )
++                                      }
++                                    >
++                                      {current.moves[index] || ''}
++                                      {!!explosions[index]?.length && (
++                                        <em
++                                          className="boom-marker"
++                                          title={t('app.exploded', { list: explosions[index].join(', ') })}
++                                        >
++                                          ✳
++                                        </em>
++                                      )}
++                                    </button>
++                                  ))}
++                                </div>
++                              ),
++                            )
++                          ) : (
++                            <div className="empty-moves">
++                              <span>1.</span>
++                              <span>{t('app.whiteToMove')}</span>
++                            </div>
++                          )}
++                        </div>
++                        <div className="replay-controls">
++                          <button
++                            className="icon-button"
++                            aria-label={t('app.firstPosition')}
++                            disabled={!count}
++                            onClick={() => setReview(0)}
++                          >
++                            <ChevronFirst size={19} />
++                          </button>
++                          <button
++                            className="icon-button"
++                            aria-label={t('app.prevMove')}
++                            disabled={!count || review === 0}
++                            onClick={() =>
++                              setReview(Math.max(0, (review ?? count) - 1))
++                            }
++                          >
++                            <ChevronLeft size={19} />
++                          </button>
++                          <button
++                            className="icon-button"
++                            aria-label={t('app.nextMove')}
++                            disabled={review === null}
++                            onClick={() =>
++                              setReview(
++               
