@@ -1,0 +1,133 @@
+    if (!(type in counts)) continue
++    const owner = char === char.toLowerCase() ? 'b' : 'w'
++    if (owner === enemy) counts[type] += 1
++  }
++  const out: string[] = []
++  for (const type of ['q', 'r', 'b', 'n', 'p']) {
++    const missing = Math.max(0, START_COUNTS[type] - counts[type])
++    for (let i = 0; i < missing; i += 1) out.push(PIECE_GLYPHS[type])
++  }
++  return out
++}
++
++function AccountDialog({
++  onClose,
++  onDone,
++}: {
++  onClose: () => void
++  onDone: () => void | Promise<void>
++}) {
++  const [mode, setMode] = useState<'signin' | 'signup'>('signin')
++  const [username, setUsername] = useState('')
++  const [password, setPassword] = useState('')
++  const [displayName, setDisplayName] = useState('')
++  const [error, setError] = useState('')
++  const [busy, setBusy] = useState(false)
++  const submit = async (event: { preventDefault: () => void }) => {
++    event.preventDefault()
++    setError('')
++    setBusy(true)
++    try {
++      if (mode === 'signup')
++        await api('/auth/signup', {
++          username: username.trim(),
++          password,
++          displayName: displayName.trim() || undefined,
++        })
++      else
++        await api('/auth/signin', {
++          username: username.trim(),
++          password,
++        })
++      await onDone()
++    } catch (e) {
++      setError((e as Error).message)
++    } finally {
++      setBusy(false)
++    }
++  }
++  return (
++    <div className="modal-backdrop" onClick={onClose}>
++      <section
++        className="modal account-modal"
++        role="dialog"
++        aria-modal="true"
++        aria-label="Account"
++        onClick={(event) => event.stopPropagation()}
++        onKeyDown={(event) => {
++          if (event.key === 'Escape') onClose()
++        }}
++      >
++        <button
++          className="modal-close icon-button"
++          aria-label="Close"
++          onClick={onClose}
++        >
++          <X size={18} />
++        </button>
++        <h2>{mode === 'signin' ? 'Sign in' : 'Create account'}</h2>
++        <p>Your account keeps your ratings and progress on any device.</p>
++        {error && (
++          <p role="alert" className="modal-error">
++            {error}
++          </p>
++        )}
++        <form className="account-form" onSubmit={submit}>
++          <label>
++            Username
++            <input
++              value={username}
++              onChange={(event) => setUsername(event.target.value)}
++              autoComplete="username"
++              required
++            />
++          </label>
++          {mode === 'signup' && (
++            <label>
++              Display name
++              <input
++                value={displayName}
++                onChange={(event) => setDisplayName(event.target.value)}
++                autoComplete="name"
++              />
++            </label>
++          )}
++          <label>
++            Password
++            <input
++              type="password"
++              value={password}
++              onChange={(event) => setPassword(event.target.value)}
++              autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
++              required
++              minLength={8}
++            />
++          </label>
++          <button className="primary" type="submit" disabled={busy}>
++            {busy
++              ? 'Working…'
++              : mode === 'signin'
++                ? 'Sign in'
++                : 'Create account'}
++          </button>
++        </form>
++        <button
++          className="text-button"
++          onClick={() => {
++            setMode(mode === 'signin' ? 'signup' : 'signin')
++            setError('')
++          }}
++        >
++          {mode === 'signin'
++            ? 'No account yet? Create one'
++            : 'Already have an account? Sign in'}
++        </button>
++      </section>
++    </div>
++  )
++}
++
++function AppShell() {
++  const { t, language } = useLang()
++  const offline = useOffline()
++  const variantName = (v: string) => translateKey(language, `varian
