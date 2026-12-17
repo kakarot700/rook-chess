@@ -1,0 +1,32 @@
+name: Generate PWA icons
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/gen-icons.yml'
+      - 'scripts/gen-icons.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  icons:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Generate icons
+        run: python3 scripts/gen-icons.py
+      - name: Commit icons
+        run: |
+          set -euo pipefail
+          if [ -f public/icons/maskable-512.png ] && git ls-files --error-unmatch public/icons/maskable-512.png >/dev/null 2>&1; then
+            echo 'Icons already in repo.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -f public/icons
+          git commit -m 'Add PWA icons'
+          git push
