@@ -1,0 +1,99 @@
+ed={busy || !!current.takebackOffer}
++                          >
++                            <RotateCcw size={15} />
++                            Takeback
++                          </button>
++                        )}
++                        <button
++                          onClick={() => setConfirm('resign')}
++                          disabled={busy}
++                        >
++                          <Flag size={15} />
++                          Resign
++                        </button>
++                      </div>
++                  </>
++                )}
++              </>
++            ) : (
++              <>
++                <div className="panel-heading">
++                  <h2>{t('app.newGame')}</h2>
++                  <span className="panel-emblem">
++                    <Swords size={19} />
++                  </span>
++                </div>
++                <div className="new-game-controls">
++                  <div className="control-label">{t('app.gameType')}</div>
++                  <div className="mode-switch" role="tablist" aria-label={t('app.gameType')}>
++                    <button
++                      role="tab"
++                      aria-selected={days === null}
++                      className={days === null ? 'chosen' : ''}
++                      onClick={() => setDays(null)}
++                    >
++                      <Clock3 size={14} /> {t('app.live')}
++                    </button>
++                    {DAILY_CONTROLS.map((count) => (
++                      <button
++                        key={count}
++                        role="tab"
++                        aria-selected={days === count}
++                        className={days === count ? 'chosen' : ''}
++                        onClick={() => setDays(count)}
++                      >
++                        <CalendarDays size={14} /> {count}d
++                      </button>
++                    ))}
++                  </div>
++                  {days === null ? (
++                    <>
++                  <div className="control-label">{t('app.timeControl')}</div>
++                  <div className="time-controls">
++                    {CONTROLS.map((c) => (
++                      <button
++                        key={`${c.minutes}-${c.increment}`}
++                        className={
++                          minutes === c.minutes && increment === c.increment
++                            ? 'chosen'
++                            : ''
++                        }
++                        onClick={() => {
++                          setMinutes(c.minutes)
++                          setIncrement(c.increment)
++                        }}
++                      >
++                        <strong>
++                          {c.minutes} <span>+</span> {c.increment}
++                        </strong>
++                        <small>
++                          {t('pool.' + categoryFor(c.minutes, c.increment))}
++                        </small>
++                      </button>
++                    ))}
++                  </div>
++                  <div className="custom-control">
++                    <label>
++                      {t('app.minutes')}
++                      <input
++                        type="number"
++                        min={1}
++                        max={60}
++                        value={minutes}
++                        onChange={(event) =>
++                          setMinutes(
++                            Math.max(
++                              1,
++                              Math.min(60, Number(event.target.value) || 1),
++                            ),
++                          )
++                        }
++                      />
++                    </label>
++                    <label>
++                      {t('app.increment')}
++                      <input
++                        type="number"
++                        min={0}
++                        max={60}
++                        va
