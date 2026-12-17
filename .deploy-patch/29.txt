@@ -1,0 +1,134 @@
+     moves: current.moves,
++                  startFen: current.startFen,
++                  orientation: current.seat === 'b' ? 'b' : 'w',
++                  white: current.white?.name ?? 'White',
++                  black: current.black?.name ?? 'Black',
++                }}
++                report={gameReview}
++                loading={reviewLoading}
++                error={reviewError}
++                onAnalyse={() => void loadReview(current.id, true)}
++                onClose={closeReview}
++                onOpenUpgrade={() => {
++                  closeReview()
++                  setUpgradeReason('Game analysis needs Gold or Diamond.')
++                  setPanel('upgrade')
++                }}
++              />
++            ) : null}
++          </section>
++        </div>
++        </Suspense>
++      )}
++      {phoneSheet && (
++        <div
++          className="move-sheet-backdrop"
++          onClick={() => setPhoneSheet(false)}
++          aria-hidden="true"
++        />
++      )}
++      <MobileTabs
++        panel={panel}
++        moderator={moderator}
++        onPanel={(next) => setPanel(next)}
++        onLeaderboard={() => {
++          setBoardPool(categoryFor(minutes, increment))
++          setBoardOpen(true)
++        }}
++        onHowToPlay={() => setConfirm('help')}
++      />
++
++    </div>
++  )
++}
++
++export function App() {
++  return (
++    <LanguageProvider>
++      <AppShell />
++    </LanguageProvider>
++  )
++}
+diff --git a/src/styles.css b/src/styles.css
+index 5758d4e..ed8ad5d 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -3241,3 +3241,25 @@ main {
+ .lesson-chapter-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+ .lesson-chapter-head span{font-size:11px;color:#7c8471}
+ .lesson-continue{margin-top:14px}
++
++.account-form {
++  display: grid;
++  gap: 12px;
++  margin-top: 14px;
++}
++.account-form label {
++  display: grid;
++  gap: 5px;
++  font-size: 13px;
++  font-weight: 600;
++}
++.account-form input {
++  border: 1px solid #c9ccb8;
++  border-radius: 8px;
++  padding: 9px 10px;
++  font: inherit;
++  background: #fff;
++}
++.account-modal .text-button {
++  margin-top: 12px;
++}
+diff --git a/src/worker/index.ts b/src/worker/index.ts
+index 4cf3244..79fc3bc 100644
+--- a/src/worker/index.ts
++++ b/src/worker/index.ts
+@@ -145,7 +145,17 @@ import { Chess } from 'chess.js'
+ import {
+   createRealtimeTicket,
+   publishRealtime,
+-} from '../../freebuff-realtime/server.js'
++  RookRealtime,
++} from './realtime'
++import {
++  ACCOUNTS_SCHEMA,
++  accountCookieName,
++  accountForToken,
++  playerForAccount,
++  registerAccountRoutes,
++} from './accounts'
++
++export { RookRealtime }
+ 
+ type Env = {
+   ASSETS: Fetcher
+@@ -435,6 +445,7 @@ function initialize(db: D1Database) {
+         ...I18N_SCHEMA.map((statement) => db.prepare(statement)),
+         ...FAIRPLAY_SCHEMA.map((statement) => db.prepare(statement)),
+         ...RATING_SCHEMA.map((statement) => db.prepare(statement)),
++        ...ACCOUNTS_SCHEMA.map((statement) => db.prepare(statement)),
+       ])
+       .then(async () => {
+         // Older databases were created before tournament columns existed, so
+@@ -1903,7 +1914,22 @@ app.use('/api/*', async (c, next) => {
+           .first<{ id: string; name: string }>()
+       : null
+   const user = await authFor(c.env)?.getUser(c.req.raw)
+-  if (stored) {
++  // Native account session (this app's own accounts). It wins over the
++  // guest cookie: the account keeps its name, ratings and progress.
++  const account = await accountForToken(
++    c.env.DB,
++    getCookie(c, accountCookieName(c.env.APP_ORIGIN)),
++  ).catch(() => null)
++  if (account) {
++    const guest: Player = stored
++      ? { ...stored, sub: `acct:${account.id}` }
++      : {
++          id: account.id,
++          name: account.display_name,
++          sub: `acct:${account.id}`,
++        }
++    c.set('player', playerForAccount(account, guest))
++  } else if (stored) {
+     // A claimed guest profile carries its own stable subject once it i
