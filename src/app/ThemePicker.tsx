@@ -72,7 +72,6 @@ export function ThemePicker({
             </button>
             {APP_THEMES.map((theme) => (
               <button
-                key={theme.id}
                 type="button"
                 role="radio"
                 aria-checked={preferences.appTheme === theme.id}
@@ -87,7 +86,7 @@ export function ThemePicker({
                   className="theme-picker-swatch"
                   data-scheme={theme.scheme}
                   aria-hidden="true"
-                />
+                 />
                 {theme.name}
               </button>
             ))}
@@ -146,46 +145,4 @@ export function ThemePicker({
           </div>
         </section>
 
-        <section className="theme-picker-preview" aria-label="Lmve preview">
-          <h4>Preview</h4>
-          <div className="theme-picker-preview-box">
-            <div className="theme-picker-mini-board" aria-hidden="true">
-              {Array.from({ length: 64 }).map((_, i) => {
-                const r = Math.floor(i / 8)
-                const c = i % 8
-                const dark = (r + c) % 2 === 1
-                return (
-                  <div
-                    key={i}
-                    className={dark ? 'mini-square dark' : 'mini-square light'}
-                  />
-                 )
-              })}
-            </div>
-            <div className="theme-picker-sample">
-              <button className="primary-button" type="button">Sample button</button>
-              <button className="secondary-button" type="button">Secondary</button>
-              <p>Sample text in the picked theme.</p>
-            </div>
-          </div>
-        </section>
-
-        {onSave && (
-          <div className="theme-picker-actions">
-            <button
-              className="primary-button"
-              type="button"
-              disabled={saving}
-              onClick={() => void onSave()}
-            >
-              {saving ? 'Saveing...' : 'Save'}
-            </button>
-            <button className="secondary-button" type="button" onClick={onClose}>
-              Close
-            </button>
-          </div>
-        )}
-      </div>
-      </div>
-    )
-}
+        <section className="theme-picker-preview" aria-label="LÅ…Ù”ÁÉ•Ù¥•Üˆø(€€€€€€€€€€ñ ÐùAÉ•Ù¥•Üð½ Ðø(€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰Ñ¡•µ”µÁ¥­•ÈµÁÉ•Ù¥•Üµ‰½àˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰Ñ¡•µ”µÁ¥­•Èµµ¥¹¤µ‰½…Éˆ…É¥„µ¡¥‘‘•¸ô‰ÑÉÕ”ˆø(€€€€€€€€€€€€€íÉÉ…ä¹™É½´¡ì±•¹Ñ è€ØÐô¤¹µ…À ¡|°¤¤€ôøì(€€€€€€€€€€€€€€€½¹ÍÐÈ€ô5…Ñ ¹™±½½È¡¤€¼€à¤(€€€€€€€€€€€€€€€½¹ÍÐŒ€ô¤€”€à(€€€€€€€€€€€€€€€½¹ÍÐ‘…É¬€ô€¡È€¬Œ¤€”€È€ôôô€Ä(€€€€€€€€€€€€€€€É•ÑÕÉ¸€ (€€€€€€€€€€€€€€€€€€ñ‘¥Ø(€€€€€€€€€€€€€€€€€€€­•äõí¥ô(€€€€€€€€€€€€€€€€€€€±…ÍÍ9…µ”õí‘…É¬€ü€µ¥¹¤µÍÅÕ…É”‘…É¬œ€è€µ¥¹¤µÍÅÕ…É”±¥¡Ðô(€€€€€€€€€€€€€€€€€€¼ø(€€€€€€€€€€€€€€€€€¤(€€€€€€€€€€€€€ô¥ô(€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰Ñ¡•µ”µÁ¥­•ÈµÍ…µÁ±”ˆø(€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸±…ÍÍ9…µ”ô‰ÁÉ¥µ…Éäµ‰ÕÑÑ½¸ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆùM…µÁ±”‰ÕÑÑ½¸ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸±…ÍÍ9…µ”ô‰Í•½¹‘…Éäµ‰ÕÑÑ½¸ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆùM•½¹‘…Éäð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€ñÀùM…µÁ±”Ñ•áÐ¥¸Ñ¡”Á¥­•Ñ¡•µ”¸ð½Àø(€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€ð½Í•Ñ¥½¸ø((€€€€€€€í½¹M…Ù”€˜˜€ (€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰Ñ¡•µ”µÁ¥­•Èµ…Ñ¥½¹Ìˆø(€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€±…ÍÍ9…µ”ô‰ÁÉ¥µ…Éäµ‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€‘¥Í…‰±•õíÍ…Ù¥¹ô(€€€€€€€€€€€€€½¹±¥¬õì ¤€ôøÙ½¥½¹M…Ù” ¥ô(€€€€€€€€€€€€ø(€€€€€€€€€€€€€íÍ…Ù¥¹œ€ü€M…Ù•¥¹œ¸¸¸œ€è€M…Ù”ô(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€ñ‰ÕÑÑ½¸±…ÍÍ9…µ”ô‰Í•½¹‘…Éäµ‰ÕÑÑ½¸ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õí½¹±½Í•ôø(€€€€€€€€€€€€€±½Í”(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€¥ô(€€€€€€ð½‘¥Øø(€€€€€€ð½‘¥Øø(€€€€¤)ô(
