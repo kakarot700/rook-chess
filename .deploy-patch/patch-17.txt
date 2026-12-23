@@ -1,6 +1,0 @@
-     )
-+      return env.REALTIME.get(env.REALTIME.idFromName('hub')).fetch(request)
-+    }
-     const handler = (req: Request) => Promise.resolve(app.fetch(req, env, ctx))
-     return authFor(env)?.wrap(handler)(request) ?? handler(request)
-   },
