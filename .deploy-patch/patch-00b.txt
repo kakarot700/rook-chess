@@ -1,0 +1,13 @@
+ personal opening
+ repertoire with server-graded drills, an opening explorer over 29 master
+ games, watch chat on public games, PGN import on the analysis board, seven
+diff --git a/src/app/App.tsx b/src/app/App.tsx
+index 24bfb27..71a95e8 100644
+--- a/src/app/App.tsx
++++ b/src/app/App.tsx
+@@ -89,6 +89,7 @@ const BotsPanel = lazy(() => import('./BotsPanel').then(m => ({ default: m.BotsP
+ import type { BotRow, BotTierRow } from './BotsPanel'
+ import './bots.css'
+ const SettingsPanel = lazy(() => import('./SettingsPanel').then(m => ({ default: m.SettingsPanel })))
++const ThemePicker = lazy(() => import('./ThemePicker').then(m => ({ default: m.ThemePicker })))
+ const UpgradePanel = lazy(() => import('./UpgradePanel').then(m => ({ default: m.Upgr
