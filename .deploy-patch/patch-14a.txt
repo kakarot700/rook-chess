@@ -1,0 +1,20 @@
+st user = await authFor(c.env)?.getUser(c.req.raw)
+-  if (stored) {
++  // Native account session (this app's own accounts). It wins over the
++  // guest cookie: the account keeps its name, ratings and progress.
++  const account = await accountForToken(
++    c.env.DB,
++    getCookie(c, accountCookieName(c.env.APP_ORIGIN)),
++  ).catch(() => null)
++  if (account) {
++    const guest: Player = stored
++      ? { ...stored, sub: `acct:${account.id}` }
++      : {
++          id: account.id,
++          name: account.display_name,
++          sub: `acct:${account.id}`,
++        }
++    c.set('player', playerForAccount(account, guest))
++  } else if (stored) {
+     // A claimed guest profile carries its own stable subject once it is
+     // bound, so rati
