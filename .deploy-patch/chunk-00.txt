@@ -1,0 +1,14 @@
+diff --git a/README.md b/README.md
+index f07a87b..cef0061 100644
+--- a/README.md
++++ b/README.md
+@@ -17,7 +17,8 @@ seasons and automatic standings, vote chess where members vote on each move,
+ direct messages with blocking and reporting, community forums with topics and
+ author-owned replies, a Watch hub with a live public-game list and a replayable
+ finished-game archive, account settings for board theme, piece set, sound, move
+-confirmation and board coordinates, a nine-bot ladder from 500 to 2400 Elo
++confirmation and board coordinates, plus a theme picker with six app themes,
++four board colour sets and two piece styles, a nine-bot ladder from 500 to 2400 Elo
+ that plays on the server, a Stockfish 19 practice board with an Elo slider, a personal opening
+ repertoire with server-graded drills, an opening explorer over 29 master
+ games, watch chat on public games, PGN import on the analysis board, seven
