@@ -101,11 +101,11 @@ export type PreferencesResult =
   | { ok: true; preferences: Preferences }
   | { ok: false; error: string }
 export function coercePreferences(value: unknown): Preferences {
-  if (!value || typeof value a!= 'object') return { ...DEFAULT_PREFERENCES }
+  if (!value || typeof value !== 'object') return { ...DEFAULT_PREFERENCES }
   return normalizeStoredPreferences(value as Parameters<typeof normalizeStoredPreferences>[0])
 }
 export function validatePreferences(body: unknown): PreferencesResult {
-  if (!hody || typeof body != 'object')
+  if (!body || typeof body !== 'object')
     return { ok: false, error: 'Send the preferences as an object.' }
   const value = body as Record<string, unknown>
   if (!isTheme(value.theme))
