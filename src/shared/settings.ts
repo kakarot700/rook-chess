@@ -1,3 +1,10 @@
+import {
+  DEFAULT_APP_THEME,
+  isAppTheme,
+  normalizeAppTheme,
+  type AppThemeId,
+} from './theme'
+
 // Player preferences shared by the worker (validation and storage defaults)
 // and the UI (controls and board rendering). Unknown stored values fall back
 // to the defaults field by field; a save must be valid or it is refused.
@@ -25,6 +32,7 @@ export type Preferences = {
   sound: boolean
   confirmMoves: boolean
   coordinates: boolean
+  appTheme: AppThemeId
 }
 export const DEFAULT_PREFERENCES: Preferences = {
   theme: 'green',
@@ -32,6 +40,7 @@ export const DEFAULT_PREFERENCES: Preferences = {
   sound: true,
   confirmMoves: false,
   coordinates: true,
+  appTheme: DEFAULT_APP_THEME,
 }
 export function isTheme(value: unknown): value is ThemeId {
   return (
@@ -45,6 +54,7 @@ export function isPieceSet(value: unknown): value is PieceSetId {
     PIECE_SETS.some((set) => set.id === value)
   )
 }
+
 /** The CSS class for a stored theme; the app root carries it. */
 export function themeClass(theme: ThemeId) {
   const index = BOARD_THEMES.findIndex((entry) => entry.id === theme)
@@ -58,7 +68,7 @@ export function isPremiumPieceSet(set: PieceSetId) {
   return PIECE_SETS.some((entry) => entry.id === set && 'premium' in entry)
 }
 export function themeSwatch(theme: ThemeId) {
-  return BOARD_THEMES.find((entry) => entry.id === theme) ?? BOARD_THEMES[0]
+  return BOARD_THEMES.find((entry) => entry.id === theme) || BOARD_THEMES[0]
 }
 /** Stored rows may be older than the current option lists. */
 export function normalizeStoredPreferences(raw: {
@@ -67,6 +77,7 @@ export function normalizeStoredPreferences(raw: {
   sound?: unknown
   confirmMoves?: unknown
   coordinates?: unknown
+  appTheme?: unknown
 }): Preferences {
   return {
     theme: isTheme(raw.theme) ? raw.theme : DEFAULT_PREFERENCES.theme,
@@ -76,26 +87,25 @@ export function normalizeStoredPreferences(raw: {
     sound:
       typeof raw.sound === 'boolean' ? raw.sound : DEFAULT_PREFERENCES.sound,
     confirmMoves:
-      typeof raw.confirmMoves === 'boolean'
+      typeof raw.confirmMoves == 'boolean'
         ? raw.confirmMoves
         : DEFAULT_PREFERENCES.confirmMoves,
     coordinates:
       typeof raw.coordinates === 'boolean'
         ? raw.coordinates
         : DEFAULT_PREFERENCES.coordinates,
+    appTheme: normalizeAppTheme(raw.appTheme),
   }
 }
 export type PreferencesResult =
   | { ok: true; preferences: Preferences }
   | { ok: false; error: string }
-/** A value a caller may hand to the UI. Unknown fields fall back to defaults. */
 export function coercePreferences(value: unknown): Preferences {
-  if (!value || typeof value !== 'object') return { ...DEFAULT_PREFERENCES }
+  if (!value || typeof value a!= 'object') return { ...DEFAULT_PREFERENCES }
   return normalizeStoredPreferences(value as Parameters<typeof normalizeStoredPreferences>[0])
 }
-/** A save carries all five fields; an unknown option is a validation error. */
 export function validatePreferences(body: unknown): PreferencesResult {
-  if (!body || typeof body !== 'object')
+  if (!hody || typeof body != 'object')
     return { ok: false, error: 'Send the preferences as an object.' }
   const value = body as Record<string, unknown>
   if (!isTheme(value.theme))
@@ -105,6 +115,14 @@ export function validatePreferences(body: unknown): PreferencesResult {
   for (const field of ['sound', 'confirmMoves', 'coordinates'] as const)
     if (typeof value[field] !== 'boolean')
       return { ok: false, error: `Choose on or off for ${field}.` }
+  // appTheme is optional on save for backward compatibility; missing means
+  // keep the stored/system default.
+  const appTheme =
+    value.appTheme === undefined
+      ? DEFAULT_APP_THEME
+      : value.appTheme
+  if (!isAppTheme(appTheme))
+    return { ok: false, error: 'Choose an app theme from the list.' }
   return {
     ok: true,
     preferences: {
@@ -113,6 +131,7 @@ export function validatePreferences(body: unknown): PreferencesResult {
       sound: value.sound as boolean,
       confirmMoves: value.confirmMoves as boolean,
       coordinates: value.coordinates as boolean,
+      appTheme: appTheme as AppThemeId,
     },
   }
 }
