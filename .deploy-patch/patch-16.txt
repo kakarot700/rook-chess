@@ -1,0 +1,44 @@
+moves = excluded.confirm_moves, coordinates = excluded.coordinates, app_theme = excluded.app_theme, updated_at = excluded.updated_at',
+   )
+     .bind(
+       key,
+@@ -4462,6 +4493,7 @@ app.post('/api/settings', async (c) => {
+       Number(preferences.sound),
+       Number(preferences.confirmMoves),
+       Number(preferences.coordinates),
++      preferences.appTheme,
+       Date.now(),
+     )
+     .run()
+@@ -7981,6 +8013,7 @@ app.post('/api/realtime/ticket', async (c) => {
+   )
+ })
+ registerMembershipRoutes(app)
++registerAccountRoutes(app)
+ registerModerationRoutes(app)
+ registerI18nRoutes(app)
+ registerFairplayRoutes(app)
+@@ -7996,7 +8029,7 @@ app.notFound((c) =>
+   c.req.path.startsWith('/auth/')
+     ? c.json(
+         {
+-          error: 'Sign in with Freebuff has not been enabled for this preview.',
++          error: 'Native accounts are used here. Use the Sign in form.',
+         },
+         503,
+       )
+@@ -8006,6 +8039,19 @@ app.notFound((c) =>
+ )
+ export default {
+   fetch(request: Request, env: Env, ctx: ExecutionContext) {
++    // In-app live socket: upgrade requests go straight to the hub class.
++    // The ticket was minted by the ticket route after a membership check.
++    if (
++      new URL(request.url).pathname === '/.well-known/rook/realtime' &&
++      request.headers.get('Upgrade')?.toLowerCase() === 'websocket'
++    ) {
++      if (!env.REALTIME)
++        return Response.json(
++          { error: 'Realtime unavailable.' },
++          { status: 503 },
++   
