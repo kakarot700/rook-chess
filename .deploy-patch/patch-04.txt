@@ -1,72 +1,37 @@
-pan>
-+            <button
-+              className="icon-button"
-+              aria-label="Open theme picker"
-+              title="Theme picker"
-+              onClick={() => setThemePickerOpen(true)}
-+            >
-+              <Palette size={19} />
-+            </button>
-             <button
-               className="icon-button"
-               aria-label={t('app.openBoardSettings')}
-@@ -1807,11 +1973,13 @@ function AppShell() {
-                     </div>
-                   )}
-                 </div>
--                {!session?.signedIn && session?.authEnabled && (
--                  <a className="signin-note" href={signIn}>
--                    Sign in with Freebuff to save your record{' '}
--                    <ArrowRight size={15} />
--                  </a>
-+                {!session?.signedIn && (
-+                  <button
-+                    className="signin-note"
-+                    onClick={() => setAccountOpen(true)}
-+                  >
-+                    Sign in to save your record <ArrowRight size={15} />
-+                  </button>
-                 )}
-               </>
-             ) : current ? (
-@@ -2779,6 +2947,19 @@ function AppShell() {
-             )}
-           </section>
-         </div>
-+      )}
-+            {accountOpen && (
-+        <AccountDialog
-+          onClose={() => setAccountOpen(false)}
-+          onDone={async () => {
-+            setAccountOpen(false)
-+            try {
-+              setSession(await api<Session>('/session', {}))
-+            } catch {
-+              /* The next session check repairs it. */
-+            }
-+          }}
-+        />
-       )}
-       {searching && (
-         <div className="modal-backdrop" onClick={cancelQuick}>
-@@ -2876,6 +3057,20 @@ function AppShell() {
-           aria-hidden="true"
-         />
-       )}
-+      {themePickerOpen && (
-+        <Suspense fallback={null}>
-+          <ThemePicker
-+            open={themePickerOpen}
-+            onClose={() => setThemePickerOpen(false)}
-+            preferences={preferences}
-+            onChange={(patch) => applyPreferences({ ...preferences, ...patch })}
-+            onSave={() => {
-+              void savePreferences(preferences)
-+            }}
-+            saving={false}
-+          />
-+        </Suspense>
-+      )}
-       <MobileTabs
-         panel={panel}
-         moderator={moderator}
+ readStoredAppTheme(),
++    }))
+   const [pendingMove, setPendingMove] = useState<{
+     from: Square
+     to: Square
+@@ -381,6 +507,7 @@ function AppShell() {
+   const [error, setError] = useState('')
+   const [code, setCode] = useState('')
+   const [joinOpen, setJoinOpen] = useState(false)
++  const [themePickerOpen, setThemePickerOpen] = useState(false)
+   const [confirm, setConfirm] = useState<
+     'resign' | 'abort' | 'help' | null
+   >(null)
+@@ -450,11 +577,30 @@ function AppShell() {
+     offset.current = next.serverNow - Date.now()
+     setGame(next)
+   }, [])
++  const applyAppThemeToDocument = useCallback((theme: Preferences['appTheme']) => {
++    const resolved = resolveAppTheme(theme)
++    document.documentElement.setAttribute('data-app-theme', resolved)
++    document.documentElement.setAttribute('data-app-scheme', theme === 'system' ? 'system' : (theme === 'paper' || theme === 'snow' ? 'light' : 'dark'))
++  }, [])
+   const applyPreferences = useCallback((next: Preferences) => {
+     const safe = coercePreferences(next)
+     setPreferences(safe)
+     setSound(safe.sound)
++    writeStoredAppTheme(safe.appTheme)
++    applyAppThemeToDocument(safe.appTheme)
++  }, [applyAppThemeToDocument])
++  useEffect(() => {
++    applyAppThemeToDocument(preferences.appTheme)
++    // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, [])
++  useEffect(() => {
++    if (preferences.appTheme !== 'system') return
++    if (!window.matchMedia) return
++    const mq = window.matchMedia
