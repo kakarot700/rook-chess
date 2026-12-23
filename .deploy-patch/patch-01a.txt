@@ -1,0 +1,25 @@
+adePanel })))
+ import './upgrade.css'
+ const ModerationPanel = lazy(() => import('./ModerationPanel').then(m => ({ default: m.ModerationPanel })))
+@@ -100,6 +101,11 @@ import {
+   themeClass,
+   type Preferences,
+ } from '../shared/settings'
++import {
++  readStoredAppTheme,
++  resolveAppTheme,
++  writeStoredAppTheme,
++} from '../shared/theme'
+ import { NotificationBell } from './NotificationBell'
+ const ProfilePanel = lazy(() => import('./ProfilePanel').then(m => ({ default: m.ProfilePanel })))
+ import type { GameReview } from '../shared/review'
+@@ -256,6 +262,123 @@ function capturedBy(fen: string, color: 'w' | 'b') {
+   return out
+ }
+ 
++function AccountDialog({
++  onClose,
++  onDone,
++}: {
++  onClose: () => void
++  onDone: () => void | Pr
