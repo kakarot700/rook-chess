@@ -1,0 +1,24 @@
+dinates INTEGER NOT NULL, app_theme TEXT NOT NULL DEFAULT \'system\', updated_at INTEGER NOT NULL)',
+         ),
+         db.prepare(
+           'CREATE TABLE IF NOT EXISTS clubs (id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, description TEXT NOT NULL DEFAULT \'\', join_policy TEXT NOT NULL, owner_key TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)',
+@@ -435,6 +445,7 @@ function initialize(db: D1Database) {
+         ...I18N_SCHEMA.map((statement) => db.prepare(statement)),
+         ...FAIRPLAY_SCHEMA.map((statement) => db.prepare(statement)),
+         ...RATING_SCHEMA.map((statement) => db.prepare(statement)),
++        ...ACCOUNTS_SCHEMA.map((statement) => db.prepare(statement)),
+       ])
+       .then(async () => {
+         // Older databases were created before tournament columns existed, so
+@@ -462,6 +473,7 @@ function initialize(db: D1Database) {
+           'ALTER TABLE ratings ADD COLUMN lowest INTEGER',
+           'ALTER TABLE rating_history ADD COLUMN deviation REAL',
+           'ALTER TABLE games ADD COLUMN calibration INTEGER NOT NULL DEFAULT 0',
++          "ALTER TABLE player_settings ADD COLUMN app_theme TEXT NOT NULL DEFAULT 'system'",
+         ])
+           await db.prepare(statement).run().catch(() => {})
+         // Tournaments that existed before the host-start rule are already open,
+@@ -1903,7 +1915,22 @@ app.use('/api/*', async (c, next) => {
+           .first<{ id: string; name: string }>()
+       : null
+   con
