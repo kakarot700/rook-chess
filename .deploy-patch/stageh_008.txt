@@ -1,1 +1,9 @@
-Y29uc3QgcmVzcG9uc2UgPSBhd2FpdCBmZXRjaCgKKyAgICBgL2FwaSR7cGF0aH1gLAorICAgIGRhdGEgPT09IHVuZGVmaW5lZAorICAgICAgPyB7IGNhY2hlOiAnbm8tc3RvcmUnIH0KKyAgICAgIDogeworICAgICAgICAgIG1ldGhvZDogJ1BPU1QnLAorICAgICAgICAgIGhlYWRlcnM6IHsgJ0NvbnRlbnQtVHlwZSc6ICdhcHBsaWNhdGlvbi9qc29uJyB9LAorICAgICAgICAgIGJvZHk6IEpTT04uc3RyaW5naWZ5KGRhdGEpLAorICAgICAgICB9LAorICApCisgIGNvbnN0IGJvZHkgPSAoYXdhaXQgcmVzcG9uc2UuanNvbigpKSBhcyBUICYgeyBlcnJvcj86IHN0cmluZyB9CisgIGlmICghcmVzcG9uc2Uub2spCisgICAgdGhyb3cgbmV3IEVycm9yKGJvZHkuZXJyb3IgfHwgJycpCisgIHJldHVybiBib2R5IGFzIFQKK30KKworZnVuY3Rpb24gc2FtZShhOiBQcmVmZXJlbmNlcywgYjogUHJlZmVyZW5jZXMpIHsKKyAgcmV0dXJuICgKKyAgICBhLnRoZW1lID09PSBiLnRoZW1lICYmCisgICAgYS5waWVjZXMgPT09IGIucGllY2VzICYmCisgICAgYS5zb3VuZCA9PT0gYi5zb3VuZCAmJgorICAgIGE
+eceSet(value.pieces))
++    return { ok: false, error: 'Choose a piece set from the list' }
++  }
++  return { ok: true }
++
++  /** Save settings to server and localStorage. */
++  async function save(settings: Preferences) { setSaving(true); setError(''); try { await api('/settings', settings); writeStoredPreferences(settings); setSaved(settings); setNotice('Settings saved.'); } catch (e: unknown) { setError(e instanceof Error ? e.message : 'Failed to save'); } finally { setSaving(false); } }
++
++  const loaded = useRef(false)
