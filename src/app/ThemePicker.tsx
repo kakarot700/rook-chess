@@ -59,7 +59,7 @@ export function ThemePicker({
             <button
               type="button"
               role="radio"
-              aria-checked={preferences.appTheme === 'system'"
+              aria-checked={preferences.appTheme === 'system'}
               className={
                 preferences.appTheme === 'system'
                   ? 'theme-picker-chip selected'
@@ -90,7 +90,7 @@ export function ThemePicker({
                 />
                 {theme.name}
               </button>
-            ));}
+            ))}
           </div>
         </section>
 
@@ -184,8 +184,7 @@ export function ThemePicker({
               Close
             </button>
           </div>
-        )}}
-      </div>
+        )}
       </div>
       </div>
     )
