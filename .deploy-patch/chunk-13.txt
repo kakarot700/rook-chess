@@ -1,0 +1,8 @@
+/api/settings', async (c) => {
+       Number(preferences.sound),
+       Number(preferences.confirmMoves),
+       Number(preferences.coordinates),
++      preferences.appTheme,
+       Date.now(),
+     )
+     .run()
