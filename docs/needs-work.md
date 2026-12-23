@@ -291,3 +291,24 @@ the code does not do it today.
   resume on another device, Lichess linking, signed-in moderator admin
   actions. Guests can still play casual and bot games, puzzles, lessons,
   explorer, tournaments, clubs, forums and watch.
+
+## Stage H — frontend redesign + theme picker (done locally)
+
+- [x] Design-token layer: CSS variables for colour, spacing, radius, type
+  scale and shadows in `src/styles.css`, applied to the shell and the theme
+  picker. Six app themes (Paper, Snow light; Midnight, Forest, Slate,
+  Obsidian dark) plus a "follow my phone" system option.
+- [x] Theme picker (`src/app/ThemePicker.tsx`) opened from Settings and the
+  top bar, with live preview of a mini board, sample buttons and text.
+- [x] App theme stored per account via `appTheme` in `player_settings`
+  (migrated with a default) and in `localStorage` for guests; survives
+  reload and works on phone. Old saved rows normalise to the default.
+- [x] Board colour sets (5) and piece styles (4) kept and selectable.
+- [x] Accessibility: visible focus rings (`:focus-visible`), keyboard-usable
+  radiogroup chips, readable contrast in all six themes.
+- [x] Tests: `tests/theme.test.ts` (theme storage helpers), settings API
+  appTheme round-trip in `tests/settings.test.ts`. Typecheck 0, 301 tests
+  pass, build 0.
+- [ ] Full visual pass over every panel to consume the new tokens (panels
+  still use their own colour rules; the shell and picker use tokens). Deeper
+  redesign can follow without breaking the theme contract.
