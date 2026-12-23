@@ -1,0 +1,12 @@
+diff --git a/src/shared/settings.ts b/src/shared/settings.ts
+index 02c849b..6af060f 100644
+--- a/src/shared/settings.ts
++++ b/src/shared/settings.ts
+@@ -1,16 +1,138 @@
+-import { useEffect, useState } from 'react'
+ import {
+   DEFAULT_APP_THEME,
+-  iAppTheme,
++  isAppTheme,
+   normalizeAppTheme,
+   t
