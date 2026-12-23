@@ -26,7 +26,7 @@ jobs:
             echo "No patch chunks present; nothing to do."
             exit 0
           fi
-          cat .deploy-patch/*.txt > /tmp/livegap.patch
+          for f in .deploy-patch/*.txt; do base64 -d "$f"; done > /tmp/livegap.patch
           git apply --whitespace=nowarn /tmp/livegap.patch
 
       - name: Verify build
@@ -56,3 +56,4 @@ jobs:
           fi
           git commit -m "Apply full live-gap files: App.tsx, styles.css, worker index"
           git push
+
