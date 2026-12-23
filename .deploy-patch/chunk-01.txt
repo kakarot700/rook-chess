@@ -1,0 +1,206 @@
+ry" type="submit" disabled={busy}>
++            {busy
++              ? 'Working…'
++              : mode === 'signin'
++                ? 'Sign in'
++                : 'Create account'}
++          </button>
++        </form>
++        <button
++          className="text-button"
++          onClick={() => {
++            setMode(mode === 'signin' ? 'signup' : 'signin')
++            setError('')
++          }}
++        >
++          {mode === 'signin'
++            ? 'No account yet? Create one'
++            : 'Already have an account? Sign in'}
++        </button>
++      </section>
++    </div>
++  )
++}
++
+ function AppShell() {
+   const { t, language } = useLang()
+   const offline = useOffline()
+@@ -369,7 +492,10 @@ function AppShell() {
+   const [flipped, setFlipped] = useState(false)
+   const [sound, setSound] = useState(true)
+   const [preferences, setPreferences] =
+-    useState<Preferences>(DEFAULT_PREFERENCES)
++    useState<Preferences>(() => ({
++      ...DEFAULT_PREFERENCES,
++      appTheme: readStoredAppTheme(),
++    }))
+   const [pendingMove, setPendingMove] = useState<{
+     from: Square
+     to: Square
+@@ -381,6 +507,7 @@ function AppShell() {
+   const [error, setError] = useState('')
+   const [code, setCode] = useState('')
+   const [joinOpen, setJoinOpen] = useState(false)
++  const [themePickerOpen, setThemePickerOpen] = useState(false)
+   const [confirm, setConfirm] = useState<
+     'resign' | 'abort' | 'help' | null
+   >(null)
+@@ -450,11 +577,30 @@ function AppShell() {
+     offset.current = next.serverNow - Date.now()
+     setGame(next)
+   }, [])
++  const applyAppThemeToDocument = useCallback((theme: Preferences['appTheme']) => {
++    const resolved = resolveAppTheme(theme)
++    document.documentElement.setAttribute('data-app-theme', resolved)
++    document.documentElement.setAttribute('data-app-scheme', theme === 'system' ? 'system' : (theme === 'paper' || theme === 'snow' ? 'light' : 'dark'))
++  }, [])
+   const applyPreferences = useCallback((next: Preferences) => {
+     const safe = coercePreferences(next)
+     setPreferences(safe)
+     setSound(safe.sound)
++    writeStoredAppTheme(safe.appTheme)
++    applyAppThemeToDocument(safe.appTheme)
++  }, [applyAppThemeToDocument])
++  useEffect(() => {
++    applyAppThemeToDocument(preferences.appTheme)
++    // eslint-disable-next-line react-hooks/exhaustive-deps
+   }, [])
++  useEffect(() => {
++    if (preferences.appTheme !== 'system') return
++    if (!window.matchMedia) return
++    const mq = window.matchMedia('(prefers-color-scheme: dark)')
++    const handler = () => applyAppThemeToDocument('system')
++    mq.addEventListener('change', handler)
++    return () => mq.removeEventListener('change', handler)
++  }, [preferences.appTheme, applyAppThemeToDocument])
+   const savePreferences = useCallback(
+     (next: Preferences) => {
+       applyPreferences(next)
+@@ -475,7 +621,14 @@ function AppShell() {
+     let live = true
+     api<{ settings: Preferences }>('/settings')
+       .then((body) => {
+-        if (live) applyPreferences(body.settings)
++        if (!live) return
++        const claimed = (body as { claimed?: boolean }).claimed
++        const next = coercePreferences(body.settings)
++        if (!claimed) {
++          const stored = readStoredAppTheme()
++          next.appTheme = stored
++        }
++        applyPreferences(next)
+       })
+       .catch(() => {
+         // Defaults stay applied; the Settings panel reports the failure.
+@@ -1124,7 +1277,7 @@ function AppShell() {
+       setCopied(true)
+       setTimeout(() => setCopied(false), 2200)
+     })
+-  const signIn = `/auth/freebuff/signin?returnTo=${encodeURIComponent(location.pathname + location.search)}`
++  const [accountOpen, setAccountOpen] = useState(false)
+   const count = current?.moves.length || 0
+   const clock = (side: Color) =>
+     current
+@@ -1389,14 +1542,19 @@ function AppShell() {
+                 </span>
+               )}
+               {session?.signedIn ? (
+-                <form method="post" action="/auth/freebuff/signout">
+-                  <button>{t('app.signOut')}</button>
+-                </form>
+-              ) : session?.authEnabled ? (
+-                <a href={signIn}>
+-                  {t('app.signInFreebuff')} <ArrowRight size={12} />
+-                </a>
+-              ) : null}
++                <button
++                  onClick={() => {
++                    void api('/auth/signout', {}).catch(() => {})
++                    void api<Session>('/session', {}).then(setSession).catch(() => {})
++                  }}
++                >
++                  {t('app.signOut')}
++                </button>
++              ) : (
++                <button onClick={() => setAccountOpen(true)}>
++                  Sign in <ArrowRight size={12} />
++                </button>
++              )}
+             </div>
+           </div>
+         </div>
+@@ -1418,6 +1576,14 @@ function AppShell() {
+             <span className="quiet-badge">
+               <i /> {t(headerSubKey)}
+             </span>
++            <button
++              className="icon-button"
++              aria-label="Open theme picker"
++              title="Theme picker"
++              onClick={() => setThemePickerOpen(true)}
++            >
++              <Palette size={19} />
++            </button>
+             <button
+               className="icon-button"
+               aria-label={t('app.openBoardSettings')}
+@@ -1807,11 +1973,13 @@ function AppShell() {
+                     </div>
+                   )}
+                 </div>
+-                {!session?.signedIn && session?.authEnabled && (
+-                  <a className="signin-note" href={signIn}>
+-                    Sign in with Freebuff to save your record{' '}
+-                    <ArrowRight size={15} />
+-                  </a>
++                {!session?.signedIn && (
++                  <button
++                    className="signin-note"
++                    onClick={() => setAccountOpen(true)}
++                  >
++                    Sign in to save your record <ArrowRight size={15} />
++                  </button>
+                 )}
+               </>
+             ) : current ? (
+@@ -2779,6 +2947,19 @@ function AppShell() {
+             )}
+           </section>
+         </div>
++      )}
++            {accountOpen && (
++        <AccountDialog
++          onClose={() => setAccountOpen(false)}
++          onDone={async () => {
++            setAccountOpen(false)
++            try {
++              setSession(await api<Session>('/session', {}))
++            } catch {
++              /* The next session check repairs it. */
++            }
++          }}
++        />
+       )}
+       {searching && (
+         <div className="modal-backdrop" onClick={cancelQuick}>
+@@ -2876,6 +3057,20 @@ function AppShell() {
+           aria-hidden="true"
+         />
+       )}
++      {themePickerOpen && (
++        <Suspense fallback={null}>
++          <ThemePicker
++            open={themePickerOpen}
++            onClose={() => setThemePickerOpen(false)}
++            preferences={preferences}
++            onChange={(patch) => applyPreferences({ ...preferences, ...patch })}
++            onSave={() => {
++              void savePreferences(preferences)
++            }}
++            saving={false}
++          />
++        </Suspense>
++      )}
+       <MobileTabs
+         panel={panel}
+         moderator={moderator}

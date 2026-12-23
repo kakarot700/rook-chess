@@ -12,3 +12,125 @@ index f07a87b..cef0061 100644
  that plays on the server, a Stockfish 19 practice board with an Elo slider, a personal opening
  repertoire with server-graded drills, an opening explorer over 29 master
  games, watch chat on public games, PGN import on the analysis board, seven
+diff --git a/src/app/App.tsx b/src/app/App.tsx
+index 24bfb27..71a95e8 100644
+--- a/src/app/App.tsx
++++ b/src/app/App.tsx
+@@ -89,6 +89,7 @@ const BotsPanel = lazy(() => import('./BotsPanel').then(m => ({ default: m.BotsP
+ import type { BotRow, BotTierRow } from './BotsPanel'
+ import './bots.css'
+ const SettingsPanel = lazy(() => import('./SettingsPanel').then(m => ({ default: m.SettingsPanel })))
++const ThemePicker = lazy(() => import('./ThemePicker').then(m => ({ default: m.ThemePicker })))
+ const UpgradePanel = lazy(() => import('./UpgradePanel').then(m => ({ default: m.UpgradePanel })))
+ import './upgrade.css'
+ const ModerationPanel = lazy(() => import('./ModerationPanel').then(m => ({ default: m.ModerationPanel })))
+@@ -100,6 +101,11 @@ import {
+   themeClass,
+   type Preferences,
+ } from '../shared/settings'
++import {
++  readStoredAppTheme,
++  resolveAppTheme,
++  writeStoredAppTheme,
++} from '../shared/theme'
+ import { NotificationBell } from './NotificationBell'
+ const ProfilePanel = lazy(() => import('./ProfilePanel').then(m => ({ default: m.ProfilePanel })))
+ import type { GameReview } from '../shared/review'
+@@ -256,6 +262,123 @@ function capturedBy(fen: string, color: 'w' | 'b') {
+   return out
+ }
+ 
++function AccountDialog({
++  onClose,
++  onDone,
++}: {
++  onClose: () => void
++  onDone: () => void | Promise<void>
++}) {
++  const [mode, setMode] = useState<'signin' | 'signup'>('signin')
++  const [username, setUsername] = useState('')
++  const [password, setPassword] = useState('')
++  const [displayName, setDisplayName] = useState('')
++  const [error, setError] = useState('')
++  const [busy, setBusy] = useState(false)
++  const submit = async (event: { preventDefault: () => void }) => {
++    event.preventDefault()
++    setError('')
++    setBusy(true)
++    try {
++      if (mode === 'signup')
++        await api('/auth/signup', {
++          username: username.trim(),
++          password,
++          displayName: displayName.trim() || undefined,
++        })
++      else
++        await api('/auth/signin', {
++          username: username.trim(),
++          password,
++        })
++      await onDone()
++    } catch (e) {
++      setError((e as Error).message)
++    } finally {
++      setBusy(false)
++    }
++  }
++  return (
++    <div className="modal-backdrop" onClick={onClose}>
++      <section
++        className="modal account-modal"
++        role="dialog"
++        aria-modal="true"
++        aria-label="Account"
++        onClick={(event) => event.stopPropagation()}
++        onKeyDown={(event) => {
++          if (event.key === 'Escape') onClose()
++        }}
++      >
++        <button
++          className="modal-close icon-button"
++          aria-label="Close"
++          onClick={onClose}
++        >
++          <X size={18} />
++        </button>
++        <h2>{mode === 'signin' ? 'Sign in' : 'Create account'}</h2>
++        <p>Your account keeps your ratings and progress on any device.</p>
++        {error && (
++          <p role="alert" className="modal-error">
++            {error}
++          </p>
++        )}
++        <form className="account-form" onSubmit={submit}>
++          <label>
++            Username
++            <input
++              value={username}
++              onChange={(event) => setUsername(event.target.value)}
++              autoComplete="username"
++              required
++            />
++          </label>
++          {mode === 'signup' && (
++            <label>
++              Display name
++              <input
++                value={displayName}
++                onChange={(event) => setDisplayName(event.target.value)}
++                autoComplete="name"
++              />
++            </label>
++          )}
++          <label>
++            Password
++            <input
++              type="password"
++              value={password}
++              onChange={(event) => setPassword(event.target.value)}
++              autoComplete={mode === 'signin' ? 'current-password' : 'new-password'}
++              required
++              minLength={8}
++            />
++          </label>
++          <button className="prima
