@@ -1,0 +1,40 @@
+ const handler = () => applyAppThemeToDocument('system')
++    mq.addEventListener('change', handler)
++    return () => mq.removeEventListener('change', handler)
++  }, [preferences.appTheme, applyAppThemeToDocument])
+   const savePreferences = useCallback(
+     (next: Preferences) => {
+       applyPreferences(next)
+@@ -592,7 +738,14 @@ function AppShell() {
+     let live = true
+     api<{ settings: Preferences }>('/settings')
+       .then((body) => {
+-        if (live) applyPreferences(body.settings)
++        if (!live) return
++        const claimed = (body as { claimed?: boolean }).claimed
++        const next = coercePreferences(body.settings)
++        if (!claimed) {
++          const stored = readStoredAppTheme()
++          next.appTheme = stored
++        }
++        applyPreferences(next)
+       })
+       .catch(() => {
+         // Defaults stay applied; the Settings panel reports the failure.
+@@ -1540,6 +1693,14 @@ function AppShell() {
+             <span className="quiet-badge">
+               <i /> {t(headerSubKey)}
+             </span>
++            <button
++              className="icon-button"
++              aria-label="Open theme picker"
++              title="Theme picker"
++              onClick={() => setThemePickerOpen(true)}
++            >
++              <Palette size={19} />
++            </button>
+             <button
+               className="icon-button"
+               aria-label={t('app.openBoardSettings')}
+@@ -2916,6 +3077,19 @@ function AppShell() {
+          

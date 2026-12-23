@@ -1,0 +1,55 @@
+   }
+           }}
+         />
++      )}
++            {accountOpen && (
++        <AccountDialog
++          onClose={() => setAccountOpen(false)}
++          onDone={async () => {
++            setAccountOpen(false)
++            try {
++              setSession(await api<Session>('/session', {}))
++            } catch {
++              /* The next session check repairs it. */
++            }
++          }}
++        />
+       )}
+       {searching && (
+         <div className="modal-backdrop" onClick={cancelQuick}>
+@@ -3013,6 +3187,20 @@ function AppShell() {
+           aria-hidden="true"
+         />
+       )}
++      {themePickerOpen && (
++        <Suspense fallback={null}>
++          <ThemePicker
++            open={themePickerOpen}
++            onClose={() => setThemePickerOpen(false)}
++            preferences={preferences}
++            onChange={(patch) => applyPreferences({ ...preferences, ...patch })}
++            onSave={() => {
++              void savePreferences(preferences)
++            }}
++            saving={false}
++          />
++        </Suspense>
++      )}
+       <MobileTabs
+         panel={panel}
+         moderator={moderator}
+diff --git a/src/styles.css b/src/styles.css
+index ed8ad5d..dea783f 100644
+--- a/src/styles.css
++++ b/src/styles.css
+@@ -3263,3 +3263,214 @@ main {
+ .account-modal .text-button {
+   margin-top: 12px;
+ }
++
++/* ---- Stage H: design tokens + app themes ---- */
++:root {
++  --app-bg: #f7f4ee;
++  --app-surface: #ffffff;
++  --app-text: #1f1f1f;
++  --app-mu
