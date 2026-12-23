@@ -1,3 +1,433 @@
-aW1wb3J0IHsgdXNlQ2FsbGJhY2ssIHVzZUVmZmVjdCwgdXNlU3RhdGUgfSBmcm9tICdyZWFjdCcKaW1wb3J0IHsgQ2hlY2ssIExvYWRlckNpcmNsZSwgTG9jaywgUm90YXRlQ2N3LCBTYXZlIH0gZnJvbSAnbHVjaWRlLXJlYWN0JwppbXBvcnQgewogIEJPQVJEX1RIRU1FUywKICBERUZBVUxUX1BSRUZFUkVOQ0VTLAogIFBJRUNFX1NFVFMsCiAgaXNQcmVtaXVtUGllY2VTZXQsCiAgaXNQcmVtaXVtVGhlbWUsCiAgdHlwZSBQcmVmZXJlbmNlcywKfSBmcm9tICcuLi9zaGFyZWQvc2V0dGluZ3MnCmltcG9ydCB7IFBpZWNlIH0gZnJvbSAnLi9QaWVjZScKaW1wb3J0ICcuL3NldHRpbmdzLmNzcycKaW1wb3J0IHsgTGFuZ3VhZ2VQaWNrZXIgfSBmcm9tICcuL0xhbmd1YWdlUGlja2VyJwppbXBvcnQgeyBUaGVtZVBpY2tlciB9IGZyb20gJy4vVGhlbWVQaWNrZXInCmltcG9ydCB7IEluc3RhbGxQcm9tcHQgfSBmcm9tICcuL0luc3RhbGxQcm9tcHQnCmltcG9ydCB7IHRyYW5zbGF0ZUtleSB9IGZyb20gJy4uL3NoYXJlZC9pMThuJwppbXBvcnQgeyB1c2VMYW5nIH0gZnJvbSAnLi9pMThuJwoKYXN5bmMgZnVuY3Rpb24gYXBpPFQ+KHBhdGg6IHN0cmluZywgZGF0YT86IHVua25vd24pOiBQcm9taXNlPFQ+IHsKICBjb25zdCByZXNwb25zZSA9IGF3YWl0IGZldGNoKAogICAgYC9hcGkke3BhdGh9YCwKICAgIGRhdGEgPT09IHVuZGVmaW5lZAogICAgICA/IHsgY2FjaGU6ICduby1zdG9yZScgfQogICAgICA6IHsKICAgICAgICAgIG1ldGhvZDogJ1BPU1QnLAogICAgICAgICAgaGVhZGVyczogeyAnQ29udGVudC1UeXBlJzogJ2FwcGxpY2F0aW9uL2pzb24nIH0sCiAgICAgICAgICBib2R5OiBKU09OLnN0cmluZ2lmeShkYXRhKSwKICAgICAgICB9LAogICkKICBjb25zdCBib2R5ID0gKGF3YWl0IHJlc3BvbnNlLmpzb24oKSkgYXMgVCAmIHsgZXJyb3I/OiBzdHJpbmcgfQogIGlmICghcmVzcG9uc2Uub2spCiAgICB0aHJvdyBuZXcgRXJyb3IoYm9keS5lcnJvciB8fCAnJykKICByZXR1cm4gYm9keSBhcyBUCn0KCmZ1bmN0aW9uIHNhbWUoYTogUHJlZmVyZW5jZXMsIGI6IFByZWZlcmVuY2VzKSB7CiAgcmV0dXJuICgKICAgIGEudGhlbWUgPT09IGIudGhlbWUgJiYKICAgIGEucGllY2VzID09PSBiLnBpZWNlcyAmJgogICAgYS5zb3VuZCA9PT0gYi5zb3VuZCAmJgogICAgYS5jb25maXJtTW92ZXMgPT09IGIuY29uZmlybU1vdmVzICYmCiAgICBhLmNvb3JkaW5hdGVzID09PSBiLmNvb3JkaW5hdGVzICYmCiAgICBhLmFwcFRoZW1lID09PSBiLmFwcFRoZW1lCiAgKQp9CgpmdW5jdGlvbiBUb2dnbGUoewogIGxhYmVsLAogIGhpbnQsCiAgb24sCiAgZGlzYWJsZWQsCiAgb25DaGFuZ2UsCn06IHsKICBsYWJlbDogc3RyaW5nCiAgaGludDogc3RyaW5nCiAgb246IGJvb2xlYW4KICBkaXNhYmxlZD86IGJvb2xlYW4KICBvbkNoYW5nZTogKG5leHQ6IGJvb2xlYW4pID0+IHZvaWQKfSkgewogIGNvbnN0IHsgdCB9ID0gdXNlTGFuZygpCiAgcmV0dXJuICgKICAgIDxidXR0b24KICAgICAgdHlwZT0iYnV0dG9uIgogICAgICByb2xlPSJzd2l0Y2giCiAgICAgIGFyaWEtY2hlY2tlZD17b259CiAgICAgIGFyaWEtbGFiZWw9e2xhYmVsfQogICAgICBjbGFzc05hbWU9e29uID8gJ3NldHRpbmdzLXRvZ2dsZSBvbicgOiAnc2V0dGluZ3MtdG9nZ2xlJ30KICAgICAgZGlzYWJsZWQ9e2Rpc2FibGVkfQogICAgICBvbkNsaWNrPXsoKSA9PiBvbkNoYW5nZSghb24pfQogICAgPgogICAgICA8c3BhbiBjbGFzc05hbWU9InNldHRpbmdzLXRvZ2dsZS10cmFjayI+CiAgICAgICAgPHNwYW4gY2xhc3NOYW1lPSJzZXR0aW5ncy10b2dnbGUta25vYiIgLz4KICAgICAgPC9zcGFuPgogICAgICA8c3BhbiBjbGFzc05hbWU9InNldHRpbmdzLXRvZ2dsZS1jb3B5Ij4KICAgICAgICA8c3Ryb25nPntsYWJlbH08L3N0cm9uZz4KICAgICAgICA8ZW0+e2hpbnR9PC9lbT4KICAgICAgPC9zcGFuPgogICAgICA8c3BhbiBjbGFzc05hbWU9InNldHRpbmdzLXRvZ2dsZS1zdGF0ZSI+e29uID8gdCgnc2V0dGluZ3Mub25Xb3JkJykgOiB0KCdzZXR0aW5ncy5vZmZXb3JkJyl9PC9zcGFuPgogICAgPC9idXR0b24+CiAgKQp9CgovKiogQWNjb3VudC1sZXZlbCBib2FyZCBhbmQgcGxheSBwcmVmZXJlbmNlcywgc3RvcmVkIGluIEQxIGJ5IHBsYXllciBrZXkuICovCmV4cG9ydCBmdW5jdGlvbiBTZXR0aW5nc1BhbmVsKHsKICBvblNhdmVkLAogIG9uT3BlblByb2ZpbGUsCiAgb25PcGVuVXBncmFkZSwKfTogewogIG9uU2F2ZWQ6IChwcmVmZXJlbmNlczogUHJlZmVyZW5jZXMpID0+IHZvaWQKICBvbk9wZW5Qcm9maWxlPzogKCkgPT4gdm9pZAogIG9uT3BlblVwZ3JhZGU/OiAocmVhc29uPzogc3RyaW5nKSA9PiB2b2lkCn0pIHsKICBjb25zdCB7IHQsIGxhbmd1YWdlIH0gPSB1c2VMYW5nKCkKICBjb25zdCBbZm9ybSwgc2V0Rm9ybV0gPSB1c2VTdGF0ZTxQcmVmZXJlbmNlcz4oREVGQVVMVF9QUkVGRVJFTkNFUykKICBjb25zdCBbc2F2ZWQsIHNldFNhdmVkXSA9IHVzZVN0YXRlPFByZWZlcmVuY2VzPihERUZBVUxUX1BSRUZFUkVOQ0VTKQogIGNvbnN0IFtjbGFpbWVkLCBzZXRDbGFpbWVkXSA9IHVzZVN0YXRlKGZhbHNlKQogIGNvbnN0IFtwcmVtaXVtLCBzZXRQcmVtaXVtXSA9IHVzZVN0YXRlKGZhbHNlKQogIGNvbnN0IFtsb2FkaW5nLCBzZXRMb2FkaW5nXSA9IHVzZVN0YXRlKHRydWUpCiAgY29uc3QgW3NhdmluZywgc2V0U2F2aW5nXSA9IHVzZVN0YXRlKGZhbHNlKQogIGNvbnN0IFtlcnJvciwgc2V0RXJyb3JdID0gdXNlU3RhdGUoJycpCiAgY29uc3QgW25vdGljZSwgc2V0Tm90aWNlXSA9IHVzZVN0YXRlKCcnKQogIGNvbnN0IFtsaW5rZWQsIHNldExpbmtlZF0gPSB1c2VTdGF0ZTx7IHByb3ZpZGVyOiBzdHJpbmc7IHVzZXJuYW1lOiBzdHJpbmcgfSB8IG51bGw+KG51bGwpCiAgY29uc3QgW2xpbmtCdXN5LCBzZXRMaW5rQnVzeV0gPSB1c2VTdGF0ZShmYWxzZSkKICBjb25zdCBbcGlja2VyT3Blbiwgc2V0UGlja2VyT3Blbl0gPSB1c2VTdGF0ZShmYWxzZSkKCiAgY29uc3QgbG9hZCA9IHVzZUNhbGxiYWNrKGFzeW5jICgpID0+IHsKICAgIHNldExvYWRpbmcodHJ1ZSkKICAgIHRyeSB7CiAgICAgIGNvbnN0IGJvZHkgPSBhd2FpdCBhcGk8ewogICAgICAgIGNsYWltZWQ6IGJvb2xlYW4KICAgICAgICBwcmVtaXVtPzogYm9vbGVhbgogICAgICAgIHNldHRpbmdzOiBQcmVmZXJlbmNlcwogICAgICB9PignL3NldHRpbmdzJykKICAgICAgc2V0Rm9ybShib2R5LnNldHRpbmdzKQogICAgICBzZXRTYXZlZChib2R5LnNldHRpbmdzKQogICAgICBzZXRDbGFpbWVkKGJvZHkuY2xhaW1lZCkKICAgICAgdHJ5IHsKICAgICAgICBjb25zdCBsaW5rID0gYXdhaXQgYXBpPHsgbGlua2VkOiB7IHByb3ZpZGVyOiBzdHJpbmc7IHVzZXJuYW1lOiBzdHJpbmcgfSB8IG51bGwgfT4oJy9saWNoZXNzL2xpbmsnKQogICAgICAgIHNldExpbmtlZChsaW5rLmxpbmtlZCkKICAgICAgfSBjYXRjaCB7IHNldExpbmtlZChudWxsKSB9CiAgICAgIHNldFByZW1pdW0oISFib2R5LnByZW1pdW0pCiAgICAgIHNldEVycm9yKCcnKQogICAgfSBjYXRjaCAoZXJyKSB7CiAgICAgIHNldEVycm9yKChlcnIgYXMgRXJyb3IpLm1lc3NhZ2UgfHwgdCgnc2V0dGluZ3MuZXJyMicpKQogICAgfSBmaW5hbGx5IHsKICAgICAgc2V0TG9hZGluZyhmYWxzZSkKICAgIH0KICB9LCBbXSkKCiAgdXNlRWZmZWN0KCgpID0+IHsKICAgIHZvaWQgbG9hZCgpCiAgfSwgW2xvYWRdKQoKICBjb25zdCBjaGFuZ2UgPSAocGF0Y2g6IFBhcnRpYWw8UHJlZmVyZW5jZXM+KSA9PiB7CiAgICBzZXRGb3JtKChjdXJyZW50KSA9PiAoeyAuLi5jdXJyZW50LCAuLi5wYXRjaCB9KSkKICAgIHNldE5vdGljZSgnJykKICAgIHNldEVycm9yKCcnKQogIH0KCiAgY29uc3Qgc2F2ZSA9IGFzeW5jICgpID0+IHsKICAgIHNldFNhdmluZyh0cnVlKQogICAgc2V0RXJyb3IoJycpCiAgICBzZXROb3RpY2UoJycpCiAgICB0cnkgewogICAgICBjb25zdCBib2R5ID0gYXdhaXQgYXBpPHsgc2V0dGluZ3M6IFByZWZlcmVuY2VzIH0+KCcvc2V0dGluZ3MnLCBmb3JtKQogICAgICBzZXRGb3JtKGJvZHkuc2V0dGluZ3MpCiAgICAgIHNldFNhdmVkKGJvZHkuc2V0dGluZ3MpCiAgICAgIG9uU2F2ZWQoYm9keS5zZXR0aW5ncykKICAgICAgc2V0Tm90aWNlKHQoJ3NldHRpbmdzLnNhdmVkVG9hc3QnKSkKICAgIH0gY2F0Y2ggKGVycikgewogICAgICBzZXRFcnJvcigoZXJyIGFzIEVycm9yKS5tZXNzYWdlIHx8IHQoJ3NldHRpbmdzLmVycjInKSkKICAgIH0gZmluYWxseSB7CiAgICAgIHNldFNhdmluZyhmYWxzZSkKICAgIH0KICB9CgogIGNvbnN0IHJlc2V0ID0gKCkgPT4gewogICAgc2V0Rm9ybShERUZBVUxUX1BSRUZFUkVOQ0VTKQogICAgc2V0Tm90aWNlKCcnKQogICAgc2V0RXJyb3IoJycpCiAgfQoKICBpZiAobG9hZGluZykKICAgIHJldHVybiAoCiAgICAgIDxkaXYgY2xhc3NOYW1lPSJzZXR0aW5ncy1wYWdlIj4KICAgICAgICA8cCBjbGFzc05hbWU9InNldHRpbmdzLWVtcHR5Ij4KICAgICAgICAgIDxMb2FkZXJDaXJjbGUgY2xhc3NOYW1lPSJzcGluIiBzaXplPXsxNn0gLz4ge3QoJ3NldHRpbmdzLmxvYWRpbmdMaW5lJyl9CiAgICAgICAgPC9wPgogICAgICA8L2Rpdj4KICAgICkKCiAgcmV0dXJuICgKICAgIDxkaXYgY2xhc3NOYW1lPSJzZXR0aW5ncy1wYWdlIj4KICAgICAgPHNlY3Rpb24gY2xhc3NOYW1lPSJzZXR0aW5ncy1pbnRybyI+CiAgICAgICAgPGRpdj4KICAgICAgICAgIDxzcGFuIGNsYXNzTmFtZT0ic2V0dGluZ3MtZXllYnJvdyI+e3QoJ3NldHRpbmdzLmV5ZWJyb3cyJyl9PC9zcGFuPgogICAgICAgICAgPGgyPnt0KCdzZXR0aW5ncy50aXRsZTInKX08L2gyPgogICAgICAgICAgPHA+e3QoJ3NldHRpbmdzLmludHJvJyl9PC9wPgogICAgICAgIDwvZGl2PgogICAgICAgIDxzcGFuIGNsYXNzTmFtZT0ic2V0dGluZ3MtbWFyayIgYXJpYS1oaWRkZW49InRydWUiPgogICAgICAgICAgPFNhdmUgc2l6ZT17MjR9IC8+CiAgICAgICAgPC9zcGFuPgogICAgICA8L3NlY3Rpb24+CgogICAgICA8TGFuZ3VhZ2VQaWNrZXIgLz4KCiAgICAgIDxJbnN0YWxsUHJvbXB0IC8+CgogICAgICA8ZGl2IGNsYXNzTmFtZT0ic2V0dGluZ3MtY2FyZCI+CiAgICAgICAgPGhlYWRlcj4KICAgICAgICAgIDxoMz5UaGVtZSBwaWNrZXI8L2gzPgogICAgICAgICAgPHA+QXBwIHRoZW1lLCBib2FyZCBjb2xvdXIgYW5kIHBpZWNlIHN0eWxlIGluIG9uZSBwbGFjZS48L3A+CiAgICAgICAgPC9oZWFkZXI+CiAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9InByaW1hcnktYnV0dG9uIiB0eXBlPSJidXR0b24iIG9uQ2xpY2s9eygpID0+IHNldFBpY2tlck9wZW4odHJ1ZSl9PgogICAgICAgICAgT3BlbiB0aGVtZSBwaWNrZXIKICAgICAgICA8L2J1dHRvbj4KICAgICAgPC9kaXY+CgogICAgICA8TGFuZ3VhZ2VQaWNrZXIgLz4KCiAgICAgIDxJbnN0YWxsUHJvbXB0IC8+CgogICAgICB7IWNsYWltZWQgJiYgKAogICAgICAgIDxkaXYgY2xhc3NOYW1lPSJzZXR0aW5ncy1ndWVzdCIgcm9sZT0ic3RhdHVzIj4KICAgICAgICAgIDxkaXY+CiAgICAgICAgICAgIDxzdHJvbmc+e3QoJ3NldHRpbmdzLmd1ZXN0U3Ryb25nJyl9PC9zdHJvbmc+CiAgICAgICAgICAgIDxwPnt0KCdzZXR0aW5ncy5ndWVzdExpbmUyJyl9PC9wPgogICAgICAgICAgPC9kaXY+CiAgICAgICAgICB7b25PcGVuUHJvZmlsZSAmJiAoCiAgICAgICAgICAgIDxidXR0b24gY2xhc3NOYW1lPSJwcmltYXJ5LWJ1dHRvbiIgb25DbGljaz17b25PcGVuUHJvZmlsZX0+CiAgICAgICAgICAgICAge3QoJ3NldHRpbmdzLm9wZW5Qcm9maWxlJyl9CiAgICAgICAgICAgIDwvYnV0dG9uPgogICAgICAgICAgKX0KICAgICAgICA8L2Rpdj4KICAgICAgKX0KCiAgICAgIHtlcnJvciAmJiAoCiAgICAgICAgPGRpdiBjbGFzc05hbWU9InNldHRpbmdzLWVycm9yIiByb2xlPSJhbGVydCI+CiAgICAgICAgICA8c3Bhbj57ZXJyb3J9PC9zcGFuPgogICAgICAgICAgPGJ1dHRvbiBjbGFzc05hbWU9InNlY29uZGFyeS1idXR0b24iIG9uQ2xpY2s9eygpID0+IHZvaWQgbG9hZCgpfT4KICAgICAgICAgICAge3QoJ3NldHRpbmdzLnJlbG9hZCcpfQogICAgICAgICAgPC9idXR0b24+CiAgICAgICAgPC9kaXY+CiAgICAgICl9CiAgICAgIHtub3RpY2UgJiYgKAogICAgICAgIDxwIGNsYXNzTmFtZT0ic2V0dGluZ3Mtbm90aWNlIiByb2xlPSJzdGF0dXMiPgogICAgICAgICAgPENoZWNrIHNpemU9ezE0fSAvPiB7bm90aWNlfQogICAgICAgIDwvcD4KICAgICAgKX0KCiAgICAgIDxTF... [line clipped: 15,868 more characters]
+import { useCallback, useEffect, useState } from 'react'
+import { Check, LoaderCircle, Lock, RotateCcw, Save } from 'lucide-react'
+import {
+  BOARD_THEMES,
+  DEFAULT_PREFERENCES,
+  PIECE_SETS,
+  isPremiumPieceSet,
+  isPremiumTheme,
+  type Preferences,
+} from '../shared/settings'
+import { Piece } from './Piece'
+import './settings.css'
+import { LanguagePicker } from './LanguagePicker'
+import { InstallPrompt } from './InstallPrompt'
+import { ThemePicker } from './ThemePicker'
+import { translateKey } from '../shared/i18n'
+import { useLang } from './i18n'
 
-[read_files: Lines over 2,000 characters are clipped; the clip marker is not part of the file.]
+async function api<T>(path: string, data?: unknown): Promise<T> {
+  const response = await fetch(
+    `/api${path}`,
+    data === undefined
+      ? { cache: 'no-store' }
+      : {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        },
+  )
+  const body = (await response.json()) as T & { error?: string }
+  if (!response.ok)
+    throw new Error(body.error || '')
+  return body as T
+}
+
+function same(a: Preferences, b: Preferences) {
+  return (
+    a.theme === b.theme &&
+    a.pieces === b.pieces &&
+    a.sound === b.sound &&
+    a.confirmMoves === b.confirmMoves &&
+    a.coordinates === b.coordinates &&
+    a.appTheme === b.appTheme
+  )
+}
+
+function Toggle({
+  label,
+  hint,
+  on,
+  disabled,
+  onChange,
+}: {
+  label: string
+  hint: string
+  on: boolean
+  disabled?: boolean
+  onChange: (next: boolean) => void
+}) {
+  const { t } = useLang()
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      className={on ? 'settings-toggle on' : 'settings-toggle'}
+      disabled={disabled}
+      onClick={() => onChange(!on)}
+    >
+      <span className="settings-toggle-track">
+        <span className="settings-toggle-knob" />
+      </span>
+      <span className="settings-toggle-copy">
+        <strong>{label}</strong>
+        <em>{hint}</em>
+      </span>
+      <span className="settings-toggle-state">{on ? t('settings.onWord') : t('settings.offWord')}</span>
+    </button>
+  )
+}
+
+/** Account-level board and play preferences, stored in D1 by player key. */
+export function SettingsPanel({
+  onSaved,
+  onOpenProfile,
+  onOpenUpgrade,
+}: {
+  onSaved: (preferences: Preferences) => void
+  onOpenProfile?: () => void
+  onOpenUpgrade?: (reason?: string) => void
+}) {
+  const { t, language } = useLang()
+  const [form, setForm] = useState<Preferences>(DEFAULT_PREFERENCES)
+  const [saved, setSaved] = useState<Preferences>(DEFAULT_PREFERENCES)
+  const [claimed, setClaimed] = useState(false)
+  const [premium, setPremium] = useState(false)
+  const [loading, setLoading] = useState(true)
+  const [saving, setSaving] = useState(false)
+  const [error, setError] = useState('')
+  const [notice, setNotice] = useState('')
+  const [linked, setLinked] = useState<{ provider: string; username: string } | null>(null)
+  const [linkBusy, setLinkBusy] = useState(false)
+  const [themePickerOpen, setThemePickerOpen] = useState(false)
+
+  const load = useCallback(async () => {
+    setLoading(true)
+    try {
+      const body = await api<{
+        claimed: boolean
+        premium?: boolean
+        settings: Preferences
+      }>('/settings')
+      setForm(body.settings)
+      setSaved(body.settings)
+      setClaimed(body.claimed)
+      try {
+        const link = await api<{ linked: { provider: string; username: string } | null }>('/lichess/link')
+        setLinked(link.linked)
+      } catch { setLinked(null) }
+      setPremium(!!body.premium)
+      setError('')
+    } catch (err) {
+      setError((err as Error).message || t('settings.err2'))
+    } finally {
+      setLoading(false)
+    }
+  }, [])
+
+  useEffect(() => {
+    void load()
+  }, [load])
+
+  const change = (patch: Partial<Preferences>) => {
+    setForm((current) => ({ ...current, ...patch }))
+    setNotice('')
+    setError('')
+  }
+
+  const save = async () => {
+    setSaving(true)
+    setError('')
+    setNotice('')
+    try {
+      const body = await api<{ settings: Preferences }>('/settings', form)
+      setForm(body.settings)
+      setSaved(body.settings)
+      onSaved(body.settings)
+      setNotice(t('settings.savedToast'))
+    } catch (err) {
+      setError((err as Error).message || t('settings.err2'))
+    } finally {
+      setSaving(false)
+    }
+  }
+
+  const reset = () => {
+    setForm(DEFAULT_PREFERENCES)
+    setNotice('')
+    setError('')
+  }
+
+  if (loading)
+    return (
+      <div className="settings-page">
+        <p className="settings-empty">
+          <LoaderCircle className="spin" size={16} /> {t('settings.loadingLine')}
+        </p>
+      </div>
+    )
+
+  return (
+    <div className="settings-page">
+      <section className="settings-intro">
+        <div>
+          <span className="settings-eyebrow">{t('settings.eyebrow2')}</span>
+          <h2>{t('settings.title2')}</h2>
+          <p>{t('settings.intro')}</p>
+        </div>
+        <span className="settings-mark" aria-hidden="true">
+          <Save size={24} />
+        </span>
+      </section>
+
+      <LanguagePicker />
+
+      <InstallPrompt />
+
+      {!claimed && (
+        <div className="settings-guest" role="status">
+          <div>
+            <strong>{t('settings.guestStrong')}</strong>
+            <p>{t('settings.guestLine2')}</p>
+          </div>
+          {onOpenProfile && (
+            <button className="primary-button" onClick={onOpenProfile}>
+              {t('settings.openProfile')}
+            </button>
+          )}
+        </div>
+      )}
+
+      {error && (
+        <div className="settings-error" role="alert">
+          <span>{error}</span>
+          <button className="secondary-button" onClick={() => void load()}>
+            {t('settings.reload')}
+          </button>
+        </div>
+      )}
+      {notice && (
+        <p className="settings-notice" role="status">
+          <Check size={14} /> {notice}
+        </p>
+      )}
+
+      <section className="settings-card">
+        <header>
+          <h3>App theme</h3>
+          <p>Choose the look of the app. Board theme and piece style are below.</p>
+        </header>
+        <button
+          type="button"
+          className="primary-button"
+          onClick={() => setThemePickerOpen(true)}
+        >
+          Open theme picker
+        </button>
+      </section>
+
+      <section className="settings-card">
+        <header>
+          <h3>{t('settings.boardTheme')}</h3>
+          <p>{t('settings.boardThemeSub')}</p>
+        </header>
+        <div className="settings-themes" role="radiogroup" aria-label={t('settings.boardTheme')}>
+          {BOARD_THEMES.map((theme) => {
+            const locked = isPremiumTheme(theme.id) && !premium
+            return (
+              <button
+                key={theme.id}
+                role="radio"
+                aria-checked={form.theme === theme.id}
+                aria-label={t('settings.themeAria', { name: translateKey(language, `boardTheme.${theme.id}.name`), locked: locked ? t('settings.goldSuffix') : '' })}
+                className={`${
+                  form.theme === theme.id ? 'settings-theme selected' : 'settings-theme'
+                }${locked ? ' locked' : ''}`}
+                onClick={() => {
+                  if (locked) {
+                    onOpenUpgrade?.(
+                      t('settings.royalNote'),
+                    )
+                    return
+                  }
+                  change({ theme: theme.id })
+                }}
+              >
+                <span className="settings-swatches" aria-hidden="true">
+                  <i style={{ background: theme.light }} />
+                  <i style={{ background: theme.dark }} />
+                </span>
+                <span>{translateKey(language, `boardTheme.${theme.id}.name`)}</span>
+                {locked && (
+                  <span className="settings-lock">
+                    <Lock size={10} /> {t('settings.goldWord')}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="settings-card">
+        <header>
+          <h3>{t('settings.pieceSet')}</h3>
+          <p>{t('settings.pieceSetSub')}</p>
+        </header>
+        <div className="settings-pieces" role="radiogroup" aria-label={t('settings.pieceSet')}>
+          {PIECE_SETS.map((set) => {
+            const locked = isPremiumPieceSet(set.id) && !premium
+            return (
+              <button
+                key={set.id}
+                role="radio"
+                aria-checked={form.pieces === set.id}
+                aria-label={t('settings.pieceAria', { name: translateKey(language, `pieceSet.${set.id}.name`), locked: locked ? t('settings.goldSuffix') : '' })}
+                className={`${
+                  form.pieces === set.id
+                    ? 'settings-piece-card selected'
+                    : 'settings-piece-card'
+                }${locked ? ' locked' : ''}`}
+                onClick={() => {
+                  if (locked) {
+                    onOpenUpgrade?.(
+                      t('settings.marbleNote'),
+                    )
+                    return
+                  }
+                  change({ pieces: set.id })
+                }}
+              >
+                <span className="settings-piece-preview" aria-hidden="true">
+                  <Piece type="k" color="w" set={set.id} />
+                  <Piece type="n" color="b" set={set.id} />
+                </span>
+                <strong>{translateKey(language, `pieceSet.${set.id}.name`)}</strong>
+                <em>{translateKey(language, `pieceSet.${set.id}.note`)}</em>
+                {locked && (
+                  <span className="settings-lock">
+                    <Lock size={10} /> {t('settings.goldOpen')}
+                  </span>
+                )}
+              </button>
+            )
+          })}
+        </div>
+      </section>
+
+      <section className="settings-card">
+        <header>
+          <h3>{t('settings.playTitle')}</h3>
+          <p>{t('settings.playSub')}</p>
+        </header>
+        <div className="settings-toggles">
+          <Toggle
+            label={t('settings.moveSounds')}
+            hint={t('settings.moveSoundsSub')}
+            on={form.sound}
+            onChange={(sound) => change({ sound })}
+          />
+          <Toggle
+            label={t('settings.confirmMoves')}
+            hint={t('settings.confirmMovesSub')}
+            on={form.confirmMoves}
+            onChange={(confirmMoves) => change({ confirmMoves })}
+          />
+          <Toggle
+            label={t('settings.coordinates')}
+            hint={t('settings.coordinatesSub')}
+            on={form.coordinates}
+            onChange={(coordinates) => change({ coordinates })}
+          />
+        </div>
+      </section>
+
+      <section className="settings-card">
+        <header>
+          <h3>{t('settings.linkedTitle')}</h3>
+          <p>{t('settings.linkedNote')}</p>
+        </header>
+        {linked ? (
+          <>
+            <p>
+              <Check size={14} /> {t('settings.lichessLinked', { username: linked.username })} · {t('profile.checkedByLichess')}
+            </p>
+            <button
+              className="secondary-button"
+              disabled={linkBusy}
+              onClick={async () => {
+                setLinkBusy(true)
+                try {
+                  await api('/lichess/unlink', {})
+                  setLinked(null)
+                } catch (err) {
+                  setError((err as Error).message || t('settings.lichessDown'))
+                } finally { setLinkBusy(false) }
+              }}
+            >
+              {linkBusy ? t('settings.lichessBusy') : t('settings.lichessUnlink')}
+            </button>
+          </>
+        ) : (
+          <button
+            className="primary-button"
+            disabled={linkBusy || !claimed}
+            onClick={async () => {
+              setLinkBusy(true)
+              setError('')
+              try {
+                const body = await api<{ url: string }>('/lichess/auth', {})
+                if (body.url) window.location.href = body.url
+              } catch (err) {
+                setError((err as Error).message || t('settings.lichessDown'))
+              } finally { setLinkBusy(false) }
+            }}
+          >
+            {linkBusy ? t('settings.lichessBusy') : t('settings.lichessButton')}
+          </button>
+        )}
+      </section>
+
+      <div className="settings-actions">
+        <button
+          className="primary-button"
+          disabled={!claimed || saving || same(form, saved)}
+          onClick={() => void save()}
+        >
+          {saving ? (
+            <>
+              <LoaderCircle className="spin" size={14} /> {t('settings.savingWord')}
+            </>
+          ) : (
+            <>
+              <Save size={14} /> {same(form, saved) ? t('settings.savedWord') : t('settings.saveBtnWord')}
+            </>
+          )}
+        </button>
+        <button className="secondary-button" disabled={saving} onClick={reset}>
+          <RotateCcw size={14} /> {t('settings.resetBtn')}
+        </button>
+        {!claimed && (
+          <span className="settings-hint">
+            {t('settings.needProfile')}
+          </span>
+        )}
+      </div>
+
+      {themePickerOpen && (
+        <ThemePicker
+          open={themePickerOpen}
+          onClose={() => setThemePickerOpen(false)}
+          preferences={form}
+          onChange={(patch) => change(patch)}
+          onSave={() => {
+            void save()
+          }}
+          saving={saving}
+        />
+      )}
+    </div>
+  )
+}
