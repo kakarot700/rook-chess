@@ -1,0 +1,23 @@
+irm_moves, coordinates FROM player_settings WHERE player_key = ?',
++      'SELECT theme, pieces, sound, confirm_moves, coordinates, app_theme FROM player_settings WHERE player_key = ?',
+     )
+       .bind(key)
+       .first<SettingsRow>(),
+@@ -4431,6 +4433,7 @@ app.get('/api/settings', async (c) => {
+         sound: !!row.sound,
+         confirmMoves: !!row.confirm_moves,
+         coordinates: !!row.coordinates,
++        appTheme: row.app_theme,
+       })
+     : DEFAULT_PREFERENCES
+   // A stored premium look falls back to the default once the plan ends.
+@@ -4481,7 +4484,7 @@ app.post('/api/settings', async (c) => {
+       403,
+     )
+   await c.env.DB.prepare(
+-    'INSERT INTO player_settings (player_key, theme, pieces, sound, confirm_moves, coordinates, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(player_key) DO UPDATE SET theme = excluded.theme, pieces = excluded.pieces, sound = excluded.sound, confirm_moves = excluded.confirm_moves, coordinates = excluded.coordinates, updated_at = excluded.updated_at',
++    'INSERT INTO player_settings (player_key, theme, pieces, sound, confirm_moves, coordinates, app_theme, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(player_key) DO UPDATE SET theme = excluded.theme, pieces = excluded.pieces, sound = excluded.sound, confirm_moves = excluded.confirm_moves, coordinates = excluded.coordinates, app_theme = excluded.app_theme, updated_at = excluded.updated_at',
+   )
+     .bind(
+       key,
+@@ -4490,6 +4493,7 @@ app.post('
