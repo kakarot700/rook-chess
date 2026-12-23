@@ -26,13 +26,20 @@ jobs:
             echo "No patch chunks present; nothing to do."
             exit 0
           fi
-          for f in .deploy-patch/*.txt; do base64 -d "$f"; done > /tmp/livegap.patch
+          cat .deploy-patch/*.txt | base64 -d > /tmp/livegap.patch
+          if ! git apply --check --whitespace=nowarn /tmp/livegap.patch; then
+            echo "Patch not yet complete; skipping."
+            exit 0
+          fi
           git apply --whitespace=nowarn /tmp/livegap.patch
 
       - name: Verify build
         run: |
           set -euo pipefail
           if ! ls .deploy-patch/*.txt >/dev/null 2>&1; then
+            exit 0
+          fi
+          if ! git apply --check --whitespace=nowarn /tmp/livegap.patch 2>/dev/null; then
             exit 0
           fi
           bun install
@@ -43,7 +50,9 @@ jobs:
         run: |
           set -euo pipefail
           if ! ls .deploy-patch/*.txt >/dev/null 2>&1; then
-            echo "Nothing to commit."
+            exit 0
+          fi
+          if ! git apply --check --whitespace=nowarn /tmp/livegap.patch 2>/dev/null; then
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -54,6 +63,5 @@ jobs:
             echo "Nothing to commit."
             exit 0
           fi
-          git commit -m "Apply full live-gap files: App.tsx, styles.css, worker index"
+          git commit -m "Apply Stage H frontend redesign and theme picker"
           git push
-
