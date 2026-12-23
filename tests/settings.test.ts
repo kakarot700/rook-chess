@@ -106,6 +106,7 @@ const custom = {
   sound: false,
   confirmMoves: true,
   coordinates: false,
+  appTheme: 'paper',
 }
 
 describe('Player settings', () => {
@@ -132,6 +133,7 @@ describe('Player settings', () => {
       sound: false,
       confirmMoves: false,
       coordinates: false,
+      appTheme: 'system',
     })
   })
 
