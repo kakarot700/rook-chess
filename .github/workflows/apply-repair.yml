@@ -24,7 +24,6 @@ jobs:
         run: |
           curl -sSL -o /tmp/fix.tar.gz https://filebin.net/stagehfix/stageh-fix.tar.gz
           tar xzf /tmp/fix.tar.gz -C .
-          ls -l src/app/appTheme.ts migrations/0003_app_theme.sql
       - name: Remove throwaway files
         run: |
           rm -rf .deploy-patch
@@ -36,10 +35,11 @@ jobs:
           bun run typecheck
           bun test tests
           bun run build
-      - name: Commit and push
+      - name: Commit and push to a repair branch
         run: |
           git config user.name kakarot700
           git config user.email kakarot70073@gmail.com
           git add -A -- . ':!.github/workflows/apply-repair.yml'
           git commit -m "Stage H: frontend redesign, app themes and theme picker; repair cut files"
-          git push origin HEAD:main
+          git rev-parse HEAD
+          git push --force origin HEAD:refs/heads/repair-stageh
