@@ -351,7 +351,7 @@ function initialize(db: D1Database) {
           'CREATE INDEX IF NOT EXISTS forum_replies_topic ON forum_replies(topic_id, created_at)',
         ),
         db.prepare(
-          'CREATE TABLE IF NOT EXISTS player_settings (player_key TEXT PRIMARY KEY, theme TEXT NOT NULL, pieces TEXT NOT NULL, sound INTEGER NOT NULL, confirm_moves INTEGER NOT NULL, coordinates INTEGER NOT NULL, updated_at INTEGER NOT NULL)',
+          'CREATE TABLE IF NOT EXISTS player_settings (player_key TEXT PRIMARY KEY, theme TEXT NOT NULL, pieces TEXT NOT NULL, sound INTEGER NOT NULL, confirm_moves INTEGER NOT NULL, coordinates INTEGER NOT NULL, app_theme TEXT NOT NULL DEFAULT \'system\', updated_at INTEGER NOT NULL)',
         ),
         db.prepare(
           'CREATE TABLE IF NOT EXISTS clubs (id TEXT PRIMARY KEY, slug TEXT UNIQUE NOT NULL, name TEXT NOT NULL, description TEXT NOT NULL DEFAULT \'\', join_policy TEXT NOT NULL, owner_key TEXT NOT NULL, created_at INTEGER NOT NULL, updated_at INTEGER NOT NULL)',
@@ -4412,12 +4412,13 @@ type SettingsRow = {
   sound: number
   confirm_moves: number
   coordinates: number
+  app_theme: string | null
 }
 app.get('/api/settings', async (c) => {
   const key = profileKey(c.get('player'))
   const [row, profile] = await Promise.all([
     c.env.DB.prepare(
-      'SELECT theme, pieces, sound, confirm_moves, coordinates FROM player_settings WHERE player_key = ?',
+      'SELECT theme, pieces, sound, confirm_moves, coordinates, app_theme FROM player_settings WHERE player_key = ?',
     )
       .bind(key)
       .first<SettingsRow>(),
@@ -4431,6 +4432,7 @@ app.get('/api/settings', async (c) => {
         sound: !!row.sound,
         confirmMoves: !!row.confirm_moves,
         coordinates: !!row.coordinates,
+        appTheme: row.app_theme,
       })
     : DEFAULT_PREFERENCES
   // A stored premium look falls back to the default once the plan ends.
@@ -4481,7 +4483,7 @@ app.post('/api/settings', async (c) => {
       403,
     )
   await c.env.DB.prepare(
-    'INSERT INTO player_settings (player_key, theme, pieces, sound, confirm_moves, coordinates, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?) ON CONFLICT(player_key) DO UPDATE SET theme = excluded.theme, pieces = excluded.pieces, sound = excluded.sound, confirm_moves = excluded.confirm_moves, coordinates = excluded.coordinates, updated_at = excluded.updated_at',
+    'INSERT INTO player_settings (player_key, theme, pieces, sound, confirm_moves, coordinates, app_theme, updated_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT(player_key) DO UPDATE SET theme = excluded.theme, pieces = excluded.pieces, sound = excluded.sound, confirm_moves = excluded.confirm_moves, coordinates = excluded.coordinates, app_theme = excluded.app_theme, updated_at = excluded.updated_at',
   )
     .bind(
       key,
@@ -4490,6 +4492,7 @@ app.post('/api/settings', async (c) => {
       Number(preferences.sound),
       Number(preferences.confirmMoves),
       Number(preferences.coordinates),
+      preferences.appTheme,
       Date.now(),
     )
     .run()

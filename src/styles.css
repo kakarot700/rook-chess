@@ -3263,3 +3263,334 @@ main {
 .account-modal .text-button {
   margin-top: 12px;
 }
+
+/* ---------------------------------------------------------------
+   App appearance themes (Stage H)
+   data-app-theme on <html> picks one of six palettes. Every value
+   below is a variable so one attribute repaints the whole shell.
+   --------------------------------------------------------------- */
+:root {
+  --app-bg: #f4f3ed;
+  --app-surface: #fffdf7;
+  --app-sidebar: #edece3;
+  --app-ink: #32392f;
+  --app-muted: #7f8478;
+  --app-line: #e2e2d7;
+  --app-accent: #49654e;
+  --app-on-accent: #fbfdf9;
+}
+:root[data-app-theme='paper'] {
+  --app-bg: #f4f1e6;
+  --app-surface: #fffdf6;
+  --app-sidebar: #ece8db;
+  --app-ink: #35322a;
+  --app-muted: #7d7a6c;
+  --app-line: #e2dccb;
+  --app-accent: #4f6a52;
+  --app-on-accent: #fcfdfa;
+}
+:root[data-app-theme='snow'] {
+  --app-bg: #f3f6f9;
+  --app-surface: #ffffff;
+  --app-sidebar: #e8edf2;
+  --app-ink: #23282d;
+  --app-muted: #6b7480;
+  --app-line: #dfe5ea;
+  --app-accent: #2f6b8f;
+  --app-on-accent: #ffffff;
+}
+:root[data-app-theme='midnight'] {
+  --app-bg: #12141b;
+  --app-surface: #1a1d26;
+  --app-sidebar: #0e1016;
+  --app-ink: #e8eaf0;
+  --app-muted: #9aa1b0;
+  --app-line: #2a2f3c;
+  --app-accent: #7aa2e3;
+  --app-on-accent: #0f1117;
+}
+:root[data-app-theme='forest'] {
+  --app-bg: #101a15;
+  --app-surface: #16211b;
+  --app-sidebar: #0c1410;
+  --app-ink: #e4ece6;
+  --app-muted: #93a89b;
+  --app-line: #25332b;
+  --app-accent: #7fbf93;
+  --app-on-accent: #0b130e;
+}
+:root[data-app-theme='slate'] {
+  --app-bg: #1a1e24;
+  --app-surface: #232830;
+  --app-sidebar: #14181d;
+  --app-ink: #e6e9ee;
+  --app-muted: #9ba4b1;
+  --app-line: #313844;
+  --app-accent: #8fb4d9;
+  --app-on-accent: #12161b;
+}
+:root[data-app-theme='obsidian'] {
+  --app-bg: #0b0b0d;
+  --app-surface: #131316;
+  --app-sidebar: #08080a;
+  --app-ink: #ececee;
+  --app-muted: #94949c;
+  --app-line: #242428;
+  --app-accent: #c9a86a;
+  --app-on-accent: #0b0b0d;
+}
+
+html[data-app-theme] body,
+html[data-app-theme] .app {
+  background: var(--app-bg);
+  color: var(--app-ink);
+}
+html[data-app-theme] .sidebar {
+  background: var(--app-sidebar);
+  border-inline-end-color: var(--app-line);
+}
+html[data-app-theme] .nav-item {
+  color: var(--app-muted);
+}
+html[data-app-theme] .nav-item:hover {
+  background: color-mix(in srgb, var(--app-ink) 8%, transparent);
+}
+html[data-app-theme] .nav-item.selected,
+html[data-app-theme] .nav-item.selected:hover {
+  background: color-mix(in srgb, var(--app-accent) 20%, transparent);
+  color: var(--app-accent);
+}
+html[data-app-theme] .account,
+html[data-app-theme] .account-avatar {
+  border-color: var(--app-line);
+}
+html[data-app-theme] .account span,
+html[data-app-theme] .account a,
+html[data-app-theme] .account button {
+  color: var(--app-muted);
+}
+html[data-app-theme] main {
+  color: var(--app-ink);
+}
+html[data-app-theme] h1,
+html[data-app-theme] h2,
+html[data-app-theme] h3,
+html[data-app-theme] h4 {
+  color: var(--app-ink);
+}
+html[data-app-theme] p,
+html[data-app-theme] small {
+  color: inherit;
+}
+html[data-app-theme] [class$='-card'],
+html[data-app-theme] [class$='-panel']:not(.theme-picker-panel),
+html[data-app-theme] [class$='-modal'],
+html[data-app-theme] .notice-banner,
+html[data-app-theme] .error-banner {
+  background: var(--app-surface);
+  border-color: var(--app-line);
+  color: var(--app-ink);
+}
+html[data-app-theme] input,
+html[data-app-theme] textarea,
+html[data-app-theme] select {
+  background: var(--app-surface);
+  border-color: var(--app-line);
+  color: var(--app-ink);
+}
+html[data-app-theme] .primary-button {
+  background: var(--app-accent);
+  color: var(--app-on-accent);
+}
+html[data-app-theme] .secondary-button,
+html[data-app-theme] .text-button {
+  border-color: var(--app-line);
+  color: var(--app-ink);
+}
+html[data-app-theme] .secondary-button:hover {
+  background: color-mix(in srgb, var(--app-ink) 8%, transparent);
+}
+html[data-app-theme] .panel-heading,
+html[data-app-theme] .settings-card header p,
+html[data-app-theme] .eyebrow {
+  color: var(--app-muted);
+}
+
+/* Theme picker */
+.theme-picker-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(18, 20, 26, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  overflow-y: auto;
+}
+.theme-picker-panel {
+  width: min(560px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--app-surface);
+  color: var(--app-ink);
+  border: 1px solid var(--app-line);
+  border-radius: 16px;
+  padding: 20px 20px 16px;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.45);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.theme-picker-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.theme-picker-header h3 {
+  margin: 0;
+  font-size: 19px;
+}
+.theme-picker-close {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: 1px solid var(--app-line);
+  display: grid;
+  place-items: center;
+  color: var(--app-ink);
+}
+.theme-picker-section h4,
+.theme-picker-preview h4 {
+  margin: 0 0 6px;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--app-muted);
+}
+.theme-picker-hint {
+  margin: 0 0 10px;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+.theme-picker-section {
+  display: block;
+}
+.theme-picker-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 8px;
+  margin-top: 8px;
+}
+.theme-picker-chip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--app-line);
+  background: transparent;
+  color: var(--app-ink);
+  font-size: 12px;
+  text-align: start;
+}
+.theme-picker-chip:hover {
+  border-color: var(--app-accent);
+}
+.theme-picker-chip.selected {
+  border-color: var(--app-accent);
+  box-shadow: 0 0 0 2px color-mix(in srgb, var(--app-accent) 35%, transparent);
+}
+.theme-picker-swatch {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 1px solid var(--app-line);
+  background: linear-gradient(135deg, #f4f1e6 50%, #35322a 50%);
+  flex-shrink: 0;
+}
+.theme-picker-swatch[data-scheme='light'] {
+  background: linear-gradient(135deg, #ffffff 50%, #d9dde3 50%);
+}
+.theme-picker-swatch[data-scheme='dark'] {
+  background: linear-gradient(135deg, #2a2f3c 50%, #0b0b0d 50%);
+}
+.theme-picker-swatch.system {
+  background: linear-gradient(135deg, #ffffff 50%, #12141b 50%);
+}
+.theme-picker-swatches {
+  display: inline-flex;
+  border-radius: 5px;
+  overflow: hidden;
+  border: 1px solid var(--app-line);
+  flex-shrink: 0;
+}
+.theme-picker-swatches i {
+  width: 11px;
+  height: 22px;
+  display: block;
+}
+.theme-picker-piece {
+  display: inline-flex;
+  gap: 2px;
+  width: 34px;
+  height: 22px;
+  align-items: center;
+  flex-shrink: 0;
+}
+.theme-picker-piece .piece-art {
+  width: 15px;
+  height: 20px;
+}
+.theme-picker-preview-box {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  flex-wrap: wrap;
+  border: 1px solid var(--app-line);
+  border-radius: 12px;
+  padding: 12px;
+}
+.theme-picker-mini-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  width: 132px;
+  height: 132px;
+  border-radius: 6px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+.theme-picker-mini-board .mini-square {
+  width: 100%;
+  aspect-ratio: 1;
+}
+.theme-picker-sample {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.theme-picker-sample p {
+  margin: 0;
+  font-size: 12px;
+  color: var(--app-muted);
+}
+.theme-picker-actions {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+  border-top: 1px solid var(--app-line);
+  padding-top: 14px;
+}
+@media (max-width: 480px) {
+  .theme-picker-panel {
+    border-radius: 14px;
+    padding: 16px;
+  }
+  .theme-picker-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .theme-picker-mini-board {
+    width: 100%;
+    height: auto;
+  }
+}

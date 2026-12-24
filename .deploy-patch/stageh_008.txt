@@ -1,9 +1,0 @@
-eceSet(value.pieces))
-+    return { ok: false, error: 'Choose a piece set from the list' }
-+  }
-+  return { ok: true }
-+
-+  /** Save settings to server and localStorage. */
-+  async function save(settings: Preferences) { setSaving(true); setError(''); try { await api('/settings', settings); writeStoredPreferences(settings); setSaved(settings); setNotice('Settings saved.'); } catch (e: unknown) { setError(e instanceof Error ? e.message : 'Failed to save'); } finally { setSaving(false); } }
-+
-+  const loaded = useRef(false)

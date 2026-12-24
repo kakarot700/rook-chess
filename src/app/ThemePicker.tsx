@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { X } from "lucide-react"
+import { X } from 'lucide-react'
 import {
   BOARD_THEMES,
   PIECE_SETS,
@@ -25,18 +25,30 @@ export function ThemePicker({
   saving?: boolean
 }) {
   const [mounted, setMounted] = useState(false)
+
   useEffect(() => {
     if (open) setMounted(true)
   }, [open])
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') onClose()
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [open, onClose])
+
   if (!open && !mounted) return null
 
   return (
-    <div className="theme-picker-overlay"
+    <div
+      className="theme-picker-overlay"
       role="dialog"
       aria-modal="true"
       aria-label="Theme picker"
-      onClick={(e) => {
-        if (e.target === e.currentTarget) onClose()
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose()
       }}
     >
       <div className="theme-picker-panel">
@@ -54,7 +66,9 @@ export function ThemePicker({
 
         <section className="theme-picker-section">
           <h4>App theme</h4>
-          <p className="theme-picker-hint">Choose light or dark, or follow your phone.</p>
+          <p className="theme-picker-hint">
+            Choose light or dark, or follow your phone.
+          </p>
           <div className="theme-picker-grid" role="radiogroup" aria-label="App theme">
             <button
               type="button"
@@ -72,6 +86,7 @@ export function ThemePicker({
             </button>
             {APP_THEMES.map((theme) => (
               <button
+                key={theme.id}
                 type="button"
                 role="radio"
                 aria-checked={preferences.appTheme === theme.id}
@@ -86,7 +101,7 @@ export function ThemePicker({
                   className="theme-picker-swatch"
                   data-scheme={theme.scheme}
                   aria-hidden="true"
-                 />
+                />
                 {theme.name}
               </button>
             ))}
@@ -145,4 +160,57 @@ export function ThemePicker({
           </div>
         </section>
 
-        <section className="theme-picker-preview" aria-label="LÅ…Ù”ÁÉ•Ù¥•Üˆø(€€€€€€€€€€ñ ÐùAÉ•Ù¥•Üð½ Ðø(€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰Ñ¡•µ”µÁ¥­•ÈµÁÉ•Ù¥•Üµ‰½àˆø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰Ñ¡•µ”µÁ¥­•Èµµ¥¹¤µ‰½…Éˆ…É¥„µ¡¥‘‘•¸ô‰ÑÉÕ”ˆø(€€€€€€€€€€€€€íÉÉ…ä¹™É½´¡ì±•¹Ñ è€ØÐô¤¹µ…À ¡|°¤¤€ôøì(€€€€€€€€€€€€€€€½¹ÍÐÈ€ô5…Ñ ¹™±½½È¡¤€¼€à¤(€€€€€€€€€€€€€€€½¹ÍÐŒ€ô¤€”€à(€€€€€€€€€€€€€€€½¹ÍÐ‘…É¬€ô€¡È€¬Œ¤€”€È€ôôô€Ä(€€€€€€€€€€€€€€€É•ÑÕÉ¸€ (€€€€€€€€€€€€€€€€€€ñ‘¥Ø(€€€€€€€€€€€€€€€€€€€­•äõí¥ô(€€€€€€€€€€€€€€€€€€€±…ÍÍ9…µ”õí‘…É¬€ü€µ¥¹¤µÍÅÕ…É”‘…É¬œ€è€µ¥¹¤µÍÅÕ…É”±¥¡Ðô(€€€€€€€€€€€€€€€€€€¼ø(€€€€€€€€€€€€€€€€€¤(€€€€€€€€€€€€€ô¥ô(€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰Ñ¡•µ”µÁ¥­•ÈµÍ…µÁ±”ˆø(€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸±…ÍÍ9…µ”ô‰ÁÉ¥µ…Éäµ‰ÕÑÑ½¸ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆùM…µÁ±”‰ÕÑÑ½¸ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€ñ‰ÕÑÑ½¸±…ÍÍ9…µ”ô‰Í•½¹‘…Éäµ‰ÕÑÑ½¸ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆùM•½¹‘…Éäð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€€€ñÀùM…µÁ±”Ñ•áÐ¥¸Ñ¡”Á¥­•Ñ¡•µ”¸ð½Àø(€€€€€€€€€€€€ð½‘¥Øø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€ð½Í•Ñ¥½¸ø((€€€€€€€í½¹M…Ù”€˜˜€ (€€€€€€€€€€ñ‘¥Ø±…ÍÍ9…µ”ô‰Ñ¡•µ”µÁ¥­•Èµ…Ñ¥½¹Ìˆø(€€€€€€€€€€€€ñ‰ÕÑÑ½¸(€€€€€€€€€€€€€±…ÍÍ9…µ”ô‰ÁÉ¥µ…Éäµ‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€ÑåÁ”ô‰‰ÕÑÑ½¸ˆ(€€€€€€€€€€€€€‘¥Í…‰±•õíÍ…Ù¥¹ô(€€€€€€€€€€€€€½¹±¥¬õì ¤€ôøÙ½¥½¹M…Ù” ¥ô(€€€€€€€€€€€€ø(€€€€€€€€€€€€€íÍ…Ù¥¹œ€ü€M…Ù•¥¹œ¸¸¸œ€è€M…Ù”ô(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€€€ñ‰ÕÑÑ½¸±…ÍÍ9…µ”ô‰Í•½¹‘…Éäµ‰ÕÑÑ½¸ˆÑåÁ”ô‰‰ÕÑÑ½¸ˆ½¹±¥¬õí½¹±½Í•ôø(€€€€€€€€€€€€€±½Í”(€€€€€€€€€€€€ð½‰ÕÑÑ½¸ø(€€€€€€€€€€ð½‘¥Øø(€€€€€€€€¥ô(€€€€€€ð½‘¥Øø(€€€€€€ð½‘¥Øø(€€€€¤)ô(
+        <section className="theme-picker-preview" aria-label="Live preview">
+          <h4>Preview</h4>
+          <div className="theme-picker-preview-box">
+            <div className="theme-picker-mini-board" aria-hidden="true">
+              {Array.from({ length: 64 }).map((_, index) => {
+                const row = Math.floor(index / 8)
+                const column = index % 8
+                const dark = (row + column) % 2 === 1
+                return (
+                  <div
+                    key={index}
+                    className={dark ? 'mini-square dark' : 'mini-square light'}
+                    style={{
+                      background: dark
+                        ? BOARD_THEMES.find((entry) => entry.id === preferences.theme)
+                            ?.dark
+                        : BOARD_THEMES.find((entry) => entry.id === preferences.theme)
+                            ?.light,
+                    }}
+                  />
+                )
+              })}
+            </div>
+            <div className="theme-picker-sample">
+              <button className="primary-button" type="button">
+                Sample button
+              </button>
+              <button className="secondary-button" type="button">
+                Secondary
+              </button>
+              <p>Sample text in the picked theme.</p>
+            </div>
+          </div>
+        </section>
+
+        <div className="theme-picker-actions">
+          {onSave && (
+            <button
+              className="primary-button"
+              type="button"
+              disabled={saving}
+              onClick={() => void onSave()}
+            >
+              {saving ? 'Saving...' : 'Save'}
+            </button>
+          )}
+          <button className="secondary-button" type="button" onClick={onClose}>
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  )
+}

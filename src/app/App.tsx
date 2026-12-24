@@ -100,6 +100,8 @@ import {
   themeClass,
   type Preferences,
 } from '../shared/settings'
+import { readStoredAppTheme, writeStoredAppTheme } from '../shared/theme'
+import { applyAppTheme, watchSystemAppTheme } from './appTheme'
 import { NotificationBell } from './NotificationBell'
 const ProfilePanel = lazy(() => import('./ProfilePanel').then(m => ({ default: m.ProfilePanel })))
 import type { GameReview } from '../shared/review'
@@ -486,7 +488,11 @@ function AppShell() {
   const [flipped, setFlipped] = useState(false)
   const [sound, setSound] = useState(true)
   const [preferences, setPreferences] =
-    useState<Preferences>(DEFAULT_PREFERENCES)
+    useState<Preferences>(() => ({
+      ...DEFAULT_PREFERENCES,
+      // Guests keep their look in this browser; the server has the account copy.
+      appTheme: readStoredAppTheme(),
+    }))
   const [pendingMove, setPendingMove] = useState<{
     from: Square
     to: Square
@@ -571,7 +577,13 @@ function AppShell() {
     const safe = coercePreferences(next)
     setPreferences(safe)
     setSound(safe.sound)
+    writeStoredAppTheme(safe.appTheme)
   }, [])
+  useEffect(() => {
+    applyAppTheme(preferences.appTheme)
+    if (preferences.appTheme !== 'system') return
+    return watchSystemAppTheme(() => applyAppTheme('system'))
+  }, [preferences.appTheme])
   const savePreferences = useCallback(
     (next: Preferences) => {
       applyPreferences(next)
