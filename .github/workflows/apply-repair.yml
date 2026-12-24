@@ -18,6 +18,8 @@ jobs:
       - uses: oven-sh/setup-bun@v2
         with:
           bun-version: latest
+      - name: Install dependencies
+        run: bun install
       - name: Download repaired files
         run: |
           curl -sSL -o /tmp/fix.tar.gz https://filebin.net/stagehfix/stageh-fix.tar.gz
